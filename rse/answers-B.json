@@ -1,0 +1,3170 @@
+{
+  "persistence_09": {
+    "challenge": {
+      "a": 1,
+      "b": 2
+    },
+    "revised": "(lambda f, m, s, t: y == ({a:v for a,v in f.items() if a not in s} | {b:f[a] for a,b in m} if len(s)==len(m)==len(t) and s <= f.keys() and not (t & (f.keys()-s)) else f))(x['files'], x['moves'], {a for a,b in x['moves']}, {b for a,b in x['moves']})",
+    "source": "def apply(x):\n    files = x['files']\n    moves = x['moves']\n    sources = set()\n    targets = set()\n    for src, dst in moves:\n        if src not in files or src in sources or dst in targets:\n            return files\n        sources.add(src)\n        targets.add(dst)\n    if any(dst in files and dst not in sources for dst in targets):\n        return files\n\n    result = files.copy()\n    for src in sources:\n        del result[src]\n    for src, dst in moves:\n        result[dst] = files[src]\n    return result\n",
+    "tests": [
+      [
+        {
+          "files": {
+            "a": 1,
+            "b": 2
+          },
+          "moves": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ]
+        },
+        {
+          "a": 2,
+          "b": 1
+        }
+      ],
+      [
+        {
+          "files": {
+            "a": 1,
+            "b": 2,
+            "c": 3,
+            "s": 0
+          },
+          "moves": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "c",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "s",
+              "s"
+            ]
+          ]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "c": 1,
+          "s": 0
+        }
+      ],
+      [
+        {
+          "files": {
+            "a": 1,
+            "b": 2
+          },
+          "moves": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "d"
+            ]
+          ]
+        },
+        {
+          "b": 1,
+          "d": 2
+        }
+      ],
+      [
+        {
+          "files": {
+            "a": 1
+          },
+          "moves": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "d"
+            ]
+          ]
+        },
+        {
+          "a": 1
+        }
+      ],
+      [
+        {
+          "files": {
+            "a": 1,
+            "b": 2
+          },
+          "moves": [
+            [
+              "a",
+              "q"
+            ],
+            [
+              "b",
+              "q"
+            ]
+          ]
+        },
+        {
+          "a": 1,
+          "b": 2
+        }
+      ],
+      [
+        {
+          "files": {
+            "a": 1
+          },
+          "moves": [
+            [
+              "a",
+              "a"
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        },
+        {
+          "a": 1
+        }
+      ]
+    ]
+  },
+  "persistence_01": {
+    "source": "def apply(x):\n    key = [x['owner'], x['id']]\n    files = [row for row in x['files'] if row[:2] == key]\n    history = [row for row in x['history'] if row[:2] == key]\n    if len(files) == len(history) == 1 and files[0][2] == history[0][2]:\n        return files[0]\n    return None\n",
+    "tests": [
+      [
+        {
+          "owner": "a",
+          "id": 1,
+          "files": [
+            [
+              "a",
+              1,
+              3
+            ]
+          ],
+          "history": []
+        },
+        null
+      ],
+      [
+        {
+          "owner": "b",
+          "id": 8,
+          "files": [
+            [
+              "b",
+              8,
+              4
+            ]
+          ],
+          "history": [
+            [
+              "b",
+              8,
+              3
+            ],
+            [
+              "a",
+              8,
+              4
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "owner": "b",
+          "id": 8,
+          "files": [
+            [
+              "b",
+              8,
+              4
+            ]
+          ],
+          "history": [
+            [
+              "b",
+              8,
+              4
+            ],
+            [
+              "b",
+              8,
+              4
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "owner": "b",
+          "id": 8,
+          "files": [
+            [
+              "b",
+              8,
+              4
+            ],
+            [
+              "b",
+              8,
+              4
+            ]
+          ],
+          "history": [
+            [
+              "b",
+              8,
+              4
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "owner": "b",
+          "id": 8,
+          "files": [
+            [
+              "b",
+              8,
+              4
+            ]
+          ],
+          "history": [
+            [
+              "b",
+              9,
+              4
+            ],
+            [
+              "b",
+              8,
+              4
+            ]
+          ]
+        },
+        [
+          "b",
+          8,
+          4
+        ]
+      ]
+    ]
+  },
+  "permission_02": {
+    "source": "def apply(x):\n    start, end = x['request']\n    if start >= end:\n        return None\n    covered = start\n    for left, right in sorted(x['slots']):\n        if left > covered:\n            break\n        covered = max(covered, right)\n        if covered >= end:\n            return x['request']\n    return None\n",
+    "tests": [
+      [
+        {
+          "request": [
+            2,
+            9
+          ],
+          "slots": [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "request": [
+            2,
+            10
+          ],
+          "slots": [
+            [
+              7,
+              10
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        [
+          2,
+          10
+        ]
+      ],
+      [
+        {
+          "request": [
+            3,
+            12
+          ],
+          "slots": [
+            [
+              8,
+              12
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              7
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "request": [
+            3,
+            3
+          ],
+          "slots": [
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "request": [
+            20,
+            21
+          ],
+          "slots": [
+            [
+              1,
+              4
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              24,
+              25
+            ]
+          ]
+        },
+        [
+          20,
+          21
+        ]
+      ]
+    ]
+  },
+  "audience_07": {
+    "source": "def apply(x):\n    public = []\n    depth = 0\n    for token in x:\n        if token == '<private>':\n            depth += 1\n        elif token == '</private>':\n            depth = max(0, depth - 1)\n        elif depth == 0:\n            public.append(token)\n    return ''.join(public)\n",
+    "tests": [
+      [
+        [
+          "A",
+          "<private>",
+          "<private>",
+          "</private>",
+          "memo",
+          "</private>",
+          "Z"
+        ],
+        "AZ"
+      ],
+      [
+        [
+          "</private>",
+          " <private>",
+          "<private>",
+          "a",
+          "<private>",
+          "b",
+          "</private>",
+          "c"
+        ],
+        " <private>"
+      ],
+      [
+        [
+          "a",
+          "<private>",
+          "<private>",
+          "h",
+          "</private>",
+          "i",
+          "</private>",
+          "b</private>"
+        ],
+        "ab</private>"
+      ]
+    ]
+  },
+  "permission_09": {
+    "challenge": "R",
+    "revised": "y == (x['exhibit'] if next((a for tag,a in reversed(x['rules']) if tag == '*' or tag in x['tags']), 'deny') == 'allow' else None)",
+    "source": "def apply(x):\n    allowed = False\n    for tag, action in x['rules']:\n        if tag == '*' or tag in x['tags']:\n            allowed = action == 'allow'\n    return x['exhibit'] if allowed else None\n",
+    "tests": [
+      [
+        {
+          "exhibit": "R",
+          "tags": [
+            "adult"
+          ],
+          "rules": [
+            [
+              "*",
+              "allow"
+            ],
+            [
+              "adult",
+              "deny"
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "exhibit": "Y",
+          "tags": [
+            "friend"
+          ],
+          "rules": [
+            [
+              "friend",
+              "deny"
+            ],
+            [
+              "*",
+              "allow"
+            ],
+            [
+              "admin",
+              "deny"
+            ]
+          ]
+        },
+        "Y"
+      ],
+      [
+        {
+          "exhibit": "Z",
+          "tags": [],
+          "rules": [
+            [
+              "*",
+              "allow"
+            ],
+            [
+              "*",
+              "deny"
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "exhibit": "xyz",
+          "tags": [
+            "a",
+            "b"
+          ],
+          "rules": [
+            [
+              "a",
+              "allow"
+            ],
+            [
+              "b",
+              "deny"
+            ],
+            [
+              "c",
+              "allow"
+            ]
+          ]
+        },
+        null
+      ]
+    ]
+  },
+  "permission_01": {
+    "challenge": [
+      "A",
+      "A"
+    ],
+    "revised": "y == [draft for i,event in enumerate(x) if event == 'print' and next((e for e in reversed(x[:i]) if e.startswith('edit:') or e in ('confirm','cancel','print')), None) == 'confirm' for draft in [next((e[5:] for e in reversed(x[:i]) if e.startswith('edit:')), '')] if draft]",
+    "source": "def apply(x):\n    draft = ''\n    approved = False\n    printed = []\n    for event in x:\n        if event.startswith('edit:'):\n            draft = event[5:]\n            approved = False\n        elif event == 'confirm':\n            approved = bool(draft)\n        elif event == 'cancel':\n            approved = False\n        elif event == 'print':\n            if approved:\n                printed.append(draft)\n            approved = False\n    return printed\n",
+    "tests": [
+      [
+        [
+          "edit:A",
+          "confirm",
+          "print",
+          "print"
+        ],
+        [
+          "A"
+        ]
+      ],
+      [
+        [
+          "edit:Go",
+          "confirm",
+          "confirm",
+          "print",
+          "print",
+          "confirm",
+          "print"
+        ],
+        [
+          "Go",
+          "Go"
+        ]
+      ],
+      [
+        [
+          "edit:foo",
+          "confirm",
+          "edit:foo",
+          "print",
+          "confirm",
+          "edit:bar",
+          "print"
+        ],
+        []
+      ],
+      [
+        [
+          "confirm",
+          "print",
+          "edit:",
+          "confirm",
+          "print",
+          "edit:x:y",
+          "confirm",
+          "cancel",
+          "confirm",
+          "print"
+        ],
+        [
+          "x:y"
+        ]
+      ],
+      [
+        [
+          "edit:ab",
+          "confirm",
+          "edit:",
+          "print",
+          "edit: x: ",
+          "confirm",
+          "print"
+        ],
+        [
+          " x: "
+        ]
+      ]
+    ]
+  },
+  "permission_08": {
+    "challenge": [
+      60,
+      179,
+      180
+    ],
+    "revised": "y == [v for v in x['visits'] if v not in x['exceptions'] and (v-x['open']) % 1440 < (x['close']-x['open']) % 1440]",
+    "source": "def apply(x):\n    start, end = x['open'], x['close']\n    exceptions = set(x['exceptions'])\n\n    def in_window(minute):\n        if start > end:\n            return minute >= start or minute < end\n        return start <= minute < end\n\n    return [v for v in x['visits'] if v not in exceptions and in_window(v)]\n",
+    "tests": [
+      [
+        {
+          "open": 60,
+          "close": 180,
+          "exceptions": [],
+          "visits": [
+            60,
+            179,
+            180
+          ]
+        },
+        [
+          60,
+          179
+        ]
+      ],
+      [
+        {
+          "open": 1400,
+          "close": 21,
+          "exceptions": [
+            7
+          ],
+          "visits": [
+            1439,
+            0,
+            1400,
+            21,
+            7,
+            20,
+            0,
+            1399
+          ]
+        },
+        [
+          1439,
+          0,
+          1400,
+          20,
+          0
+        ]
+      ],
+      [
+        {
+          "open": 15,
+          "close": 15,
+          "exceptions": [],
+          "visits": [
+            15,
+            14,
+            16
+          ]
+        },
+        []
+      ],
+      [
+        {
+          "open": 1300,
+          "close": 0,
+          "exceptions": [],
+          "visits": [
+            1300,
+            1439,
+            0
+          ]
+        },
+        [
+          1300,
+          1439
+        ]
+      ]
+    ]
+  },
+  "audience_02": {
+    "source": "def apply(x):\n    for language in (x['locale'], 'en'):\n        for locale, published, text in x['cards']:\n            if locale == language and published:\n                return text\n    return None\n",
+    "tests": [
+      [
+        {
+          "locale": "fr",
+          "cards": [
+            [
+              "fr",
+              false,
+              "draft"
+            ],
+            [
+              "en",
+              true,
+              "Ready"
+            ]
+          ]
+        },
+        "Ready"
+      ],
+      [
+        {
+          "locale": "es",
+          "cards": [
+            [
+              "en",
+              true,
+              "Yes"
+            ],
+            [
+              "es",
+              false,
+              "No"
+            ],
+            [
+              "es",
+              true,
+              ""
+            ],
+            [
+              "es",
+              true,
+              "OK"
+            ]
+          ]
+        },
+        ""
+      ],
+      [
+        {
+          "locale": "es",
+          "cards": [
+            [
+              "ES",
+              true,
+              "A"
+            ],
+            [
+              "en",
+              false,
+              "B"
+            ],
+            [
+              "en",
+              true,
+              "C"
+            ]
+          ]
+        },
+        "C"
+      ],
+      [
+        {
+          "locale": "en",
+          "cards": [
+            [
+              "en",
+              false,
+              "draft"
+            ]
+          ]
+        },
+        null
+      ]
+    ]
+  },
+  "audience_05": {
+    "challenge": [
+      4,
+      9
+    ],
+    "revised": "y == [i for i,allow,deny in x['posts'] if any(a == '*' or a in x['groups'] for a in allow) and not any(d == '*' or d in x['groups'] for d in deny)]",
+    "source": "def apply(x):\n    matches = set(x['groups']) | {'*'}\n    return [post for post, allow, deny in x['posts']\n            if not matches.isdisjoint(allow) and matches.isdisjoint(deny)]\n",
+    "tests": [
+      [
+        {
+          "groups": [
+            "staff",
+            "temp"
+          ],
+          "posts": [
+            [
+              4,
+              [
+                "staff"
+              ],
+              [
+                "temp"
+              ]
+            ],
+            [
+              9,
+              [
+                "*"
+              ],
+              []
+            ]
+          ]
+        },
+        [
+          9
+        ]
+      ],
+      [
+        {
+          "groups": [],
+          "posts": [
+            [
+              1,
+              [
+                "*"
+              ],
+              [
+                "*"
+              ]
+            ],
+            [
+              2,
+              [],
+              []
+            ],
+            [
+              3,
+              [
+                "*"
+              ],
+              [
+                "test"
+              ]
+            ]
+          ]
+        },
+        [
+          3
+        ]
+      ],
+      [
+        {
+          "groups": [
+            "X",
+            "y"
+          ],
+          "posts": [
+            [
+              4,
+              [
+                "*"
+              ],
+              [
+                "y"
+              ]
+            ],
+            [
+              2,
+              [
+                "X"
+              ],
+              [
+                "x"
+              ]
+            ],
+            [
+              8,
+              [
+                "X"
+              ],
+              [
+                "*"
+              ]
+            ],
+            [
+              9,
+              [
+                "x"
+              ],
+              []
+            ]
+          ]
+        },
+        [
+          2
+        ]
+      ]
+    ]
+  },
+  "permission_05": {
+    "challenge": "i",
+    "revised": "y == (x['id'] if sum(dict(x['votes']).get(p, False) for p in set(x['reviewers']) - {x['author']}) >= 2 else None)",
+    "source": "def apply(x):\n    eligible = set(x['reviewers'])\n    eligible.discard(x['author'])\n    approved = set()\n    for reviewer, vote in x['votes']:\n        if reviewer in eligible:\n            if vote:\n                approved.add(reviewer)\n            else:\n                approved.discard(reviewer)\n    return x['id'] if len(approved) >= 2 else None\n",
+    "tests": [
+      [
+        {
+          "id": "i",
+          "author": "A",
+          "reviewers": [
+            "B",
+            "C"
+          ],
+          "votes": [
+            [
+              "B",
+              true
+            ],
+            [
+              "B",
+              true
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "id": 3,
+          "author": "q",
+          "reviewers": [
+            "q",
+            "b",
+            "c"
+          ],
+          "votes": [
+            [
+              "q",
+              true
+            ],
+            [
+              "b",
+              true
+            ],
+            [
+              "c",
+              true
+            ],
+            [
+              "b",
+              false
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "id": 4,
+          "author": "q",
+          "reviewers": [
+            "b",
+            "b"
+          ],
+          "votes": [
+            [
+              "b",
+              true
+            ],
+            [
+              "b",
+              true
+            ],
+            [
+              "x",
+              true
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "id": 5,
+          "author": "q",
+          "reviewers": [
+            "b",
+            "c"
+          ],
+          "votes": [
+            [
+              "b",
+              true
+            ],
+            [
+              "b",
+              false
+            ],
+            [
+              "c",
+              true
+            ],
+            [
+              "b",
+              true
+            ]
+          ]
+        },
+        5
+      ]
+    ]
+  },
+  "persistence_02": {
+    "source": "def apply(x):\n    latest = {}\n    for key, revision, value in x:\n        if key not in latest or revision >= latest[key][0]:\n            latest[key] = (revision, value)\n    return {key: value for key, (_, value) in latest.items() if value is not None}\n",
+    "tests": [
+      [
+        [
+          [
+            "a",
+            4,
+            null
+          ],
+          [
+            "a",
+            3,
+            "old"
+          ]
+        ],
+        {}
+      ],
+      [
+        [
+          [
+            "x",
+            7,
+            "keep"
+          ],
+          [
+            "x",
+            6,
+            null
+          ],
+          [
+            "y",
+            2,
+            null
+          ],
+          [
+            "y",
+            1,
+            "bad"
+          ]
+        ],
+        {
+          "x": "keep"
+        }
+      ],
+      [
+        [
+          [
+            "a",
+            -2,
+            3
+          ],
+          [
+            "a",
+            -2,
+            false
+          ],
+          [
+            "b",
+            -1,
+            ""
+          ],
+          [
+            "c",
+            1,
+            null
+          ],
+          [
+            "c",
+            1,
+            0
+          ]
+        ],
+        {
+          "a": false,
+          "b": "",
+          "c": 0
+        }
+      ],
+      [
+        [
+          [
+            "key",
+            3,
+            {
+              "name": 1
+            }
+          ],
+          [
+            "key",
+            1,
+            []
+          ]
+        ],
+        {
+          "key": {
+            "name": 1
+          }
+        }
+      ]
+    ]
+  },
+  "persistence_06": {
+    "challenge": [
+      "repeat",
+      [
+        [
+          "A",
+          1,
+          20
+        ]
+      ]
+    ],
+    "revised": "y == (['repeat', x['ledger']] if x['entry'] in x['ledger'] else ['conflict', x['ledger']] if any(r[:2] == x['entry'][:2] for r in x['ledger']) else ['saved', x['ledger'] + [x['entry']]])",
+    "source": "def apply(x):\n    ledger = x['ledger']\n    entry = x['entry']\n    for row in ledger:\n        if row[:2] == entry[:2]:\n            status = 'repeat' if row[2] == entry[2] else 'conflict'\n            return [status, ledger]\n    return ['saved', ledger + [entry]]\n",
+    "tests": [
+      [
+        {
+          "ledger": [
+            [
+              "A",
+              1,
+              20
+            ]
+          ],
+          "entry": [
+            "A",
+            1,
+            30
+          ]
+        },
+        [
+          "conflict",
+          [
+            [
+              "A",
+              1,
+              20
+            ]
+          ]
+        ]
+      ],
+      [
+        {
+          "ledger": [
+            [
+              "s",
+              1,
+              65
+            ]
+          ],
+          "entry": [
+            "r",
+            1,
+            65
+          ]
+        },
+        [
+          "saved",
+          [
+            [
+              "s",
+              1,
+              65
+            ],
+            [
+              "r",
+              1,
+              65
+            ]
+          ]
+        ]
+      ],
+      [
+        {
+          "ledger": [
+            [
+              "s",
+              1,
+              0
+            ],
+            [
+              "r",
+              1,
+              50
+            ]
+          ],
+          "entry": [
+            "r",
+            1,
+            0
+          ]
+        },
+        [
+          "conflict",
+          [
+            [
+              "s",
+              1,
+              0
+            ],
+            [
+              "r",
+              1,
+              50
+            ]
+          ]
+        ]
+      ],
+      [
+        {
+          "ledger": [
+            [
+              "s",
+              1,
+              0
+            ],
+            [
+              "r",
+              1,
+              50
+            ]
+          ],
+          "entry": [
+            "r",
+            1,
+            50
+          ]
+        },
+        [
+          "repeat",
+          [
+            [
+              "s",
+              1,
+              0
+            ],
+            [
+              "r",
+              1,
+              50
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "audience_04": {
+    "source": "def apply(x):\n    visible = []\n    hidden_depth = None\n    for depth, hidden, item in x:\n        if hidden_depth is not None and depth > hidden_depth:\n            continue\n        if hidden:\n            hidden_depth = depth\n        else:\n            hidden_depth = None\n            visible.append(item)\n    return visible\n",
+    "tests": [
+      [
+        [
+          [
+            0,
+            true,
+            "a"
+          ],
+          [
+            1,
+            false,
+            "b"
+          ],
+          [
+            0,
+            false,
+            "c"
+          ]
+        ],
+        [
+          "c"
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          [
+            1,
+            true,
+            2
+          ],
+          [
+            2,
+            true,
+            3
+          ],
+          [
+            3,
+            false,
+            4
+          ],
+          [
+            2,
+            false,
+            5
+          ],
+          [
+            1,
+            false,
+            6
+          ],
+          [
+            2,
+            false,
+            7
+          ]
+        ],
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            true,
+            "a"
+          ],
+          [
+            1,
+            false,
+            "b"
+          ],
+          [
+            0,
+            true,
+            "c"
+          ],
+          [
+            1,
+            true,
+            "d"
+          ],
+          [
+            1,
+            false,
+            "e"
+          ]
+        ],
+        []
+      ],
+      [
+        [],
+        []
+      ]
+    ]
+  },
+  "audience_09": {
+    "challenge": [
+      "Me@a",
+      "Bob@b"
+    ],
+    "revised": "y == [a.strip() for i,a in enumerate(x['to']) if a.strip() and a.strip().casefold() not in {s.strip().casefold() for s in x['stop'] + x['to'][:i]}]",
+    "source": "def apply(x):\n    excluded = {s.strip().casefold() for s in x['stop']}\n    result = []\n    for raw in x['to']:\n        address = raw.strip()\n        key = address.casefold()\n        if address and key not in excluded:\n            result.append(address)\n            excluded.add(key)\n    return result\n",
+    "tests": [
+      [
+        {
+          "to": [
+            " Me@a ",
+            "Bob@b"
+          ],
+          "stop": [
+            "me@A"
+          ]
+        },
+        [
+          "Bob@b"
+        ]
+      ],
+      [
+        {
+          "to": [
+            " Straße@z ",
+            "b@Z ",
+            "STRASSE@Z",
+            "B@z",
+            " c@Z ",
+            "  "
+          ],
+          "stop": [
+            " C@z "
+          ]
+        },
+        [
+          "Straße@z",
+          "b@Z"
+        ]
+      ],
+      [
+        {
+          "to": [
+            "ß",
+            "SS",
+            "sS",
+            "A",
+            "A "
+          ],
+          "stop": [
+            " ss "
+          ]
+        },
+        [
+          "A"
+        ]
+      ]
+    ]
+  },
+  "permission_06": {
+    "source": "def apply(x):\n    result = []\n    for job, project, revision, operation, cost in x['jobs']:\n        if type(cost) is not int or cost < 0 or type(revision) is not int:\n            continue\n        for name, version, action, limit in x['grants']:\n            if (name == project and type(version) is int and version == revision\n                    and action in (operation, '*') and cost <= limit):\n                result.append(job)\n                break\n    return result\n",
+    "tests": [
+      [
+        {
+          "grants": [
+            [
+              "a",
+              1,
+              "draw",
+              3
+            ],
+            [
+              "a",
+              2,
+              "draw",
+              8
+            ]
+          ],
+          "jobs": [
+            [
+              1,
+              "a",
+              1,
+              "draw",
+              5
+            ]
+          ]
+        },
+        []
+      ],
+      [
+        {
+          "grants": [
+            [
+              "a",
+              3,
+              "read",
+              4
+            ],
+            [
+              "b",
+              3,
+              "*",
+              10
+            ],
+            [
+              "a",
+              3,
+              "write",
+              10
+            ]
+          ],
+          "jobs": [
+            [
+              0,
+              "a",
+              3,
+              "read",
+              5
+            ],
+            [
+              1,
+              "a",
+              3,
+              "write",
+              10
+            ],
+            [
+              2,
+              "b",
+              3,
+              "read",
+              10
+            ],
+            [
+              3,
+              "a",
+              3,
+              "write",
+              0
+            ]
+          ]
+        },
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        {
+          "grants": [
+            [
+              "a",
+              2,
+              "*",
+              4
+            ],
+            [
+              "a",
+              2,
+              "z",
+              4
+            ]
+          ],
+          "jobs": [
+            [
+              7,
+              "a",
+              2,
+              "z",
+              4
+            ],
+            [
+              8,
+              "a",
+              2,
+              "z",
+              5
+            ],
+            [
+              9,
+              "a",
+              2,
+              "z",
+              -1
+            ]
+          ]
+        },
+        [
+          7
+        ]
+      ]
+    ]
+  },
+  "audience_10": {
+    "challenge": {
+      "A": 6
+    },
+    "revised": "y == {team: sum(latest.values()) for team in {r[0] for r in x['rows']} for latest in [{p:v for t,p,v in x['rows'] if t==team}] if len(latest)>=x['k']}",
+    "source": "def apply(x):\n    teams = {}\n    for team, person, score in x['rows']:\n        teams.setdefault(team, {})[person] = score\n    return {team: sum(scores.values()) for team, scores in teams.items()\n            if len(scores) >= x['k']}\n",
+    "tests": [
+      [
+        {
+          "k": 2,
+          "rows": [
+            [
+              "A",
+              "one",
+              2
+            ],
+            [
+              "A",
+              "one",
+              4
+            ]
+          ]
+        },
+        {}
+      ],
+      [
+        {
+          "k": 2,
+          "rows": [
+            [
+              "t",
+              "p",
+              4
+            ],
+            [
+              "b",
+              "p",
+              9
+            ],
+            [
+              "t",
+              "q",
+              1
+            ],
+            [
+              "t",
+              "p",
+              -1
+            ],
+            [
+              "b",
+              "q",
+              0
+            ]
+          ]
+        },
+        {
+          "t": 0,
+          "b": 9
+        }
+      ],
+      [
+        {
+          "k": 3,
+          "rows": [
+            [
+              "r",
+              "a",
+              5
+            ],
+            [
+              "r",
+              "a",
+              4
+            ],
+            [
+              "r",
+              "b",
+              0
+            ],
+            [
+              "r",
+              "b",
+              -1
+            ]
+          ]
+        },
+        {}
+      ]
+    ]
+  },
+  "permission_04": {
+    "source": "def apply(x):\n    remaining = x['capacity']\n    accepted = []\n    seen = set()\n    for member, seats in x['requests']:\n        if member in seen or type(seats) is not int or not 0 < seats <= remaining:\n            continue\n        accepted.append(member)\n        seen.add(member)\n        remaining -= seats\n    return accepted\n",
+    "tests": [
+      [
+        {
+          "capacity": 4,
+          "requests": [
+            [
+              "jo",
+              2
+            ],
+            [
+              "jo",
+              1
+            ],
+            [
+              "su",
+              2
+            ]
+          ]
+        },
+        [
+          "jo",
+          "su"
+        ]
+      ],
+      [
+        {
+          "capacity": 4,
+          "requests": [
+            [
+              "x",
+              6
+            ],
+            [
+              "a",
+              0
+            ],
+            [
+              "y",
+              -1
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ],
+            [
+              "a",
+              3
+            ]
+          ]
+        },
+        [
+          "x",
+          "a"
+        ]
+      ],
+      [
+        {
+          "capacity": 2,
+          "requests": [
+            [
+              "a",
+              true
+            ],
+            [
+              "b",
+              1.0
+            ],
+            [
+              "c",
+              "1"
+            ],
+            [
+              "d",
+              null
+            ],
+            [
+              "a",
+              2
+            ]
+          ]
+        },
+        [
+          "a"
+        ]
+      ],
+      [
+        {
+          "capacity": 0,
+          "requests": [
+            [
+              "a",
+              0
+            ],
+            [
+              "a",
+              -3
+            ],
+            [
+              "b",
+              1
+            ]
+          ]
+        },
+        []
+      ]
+    ]
+  },
+  "audience_03": {
+    "challenge": [
+      [
+        "Eli",
+        "34"
+      ]
+    ],
+    "revised": "y == [[name, phone if phone is None or mode=='full' else '*'*(len(phone)-2)+phone[-2:] if mode=='tail' and len(phone)>2 else '*'*len(phone)] for name,phone,mode in x]",
+    "source": "def apply(x):\n    def display(phone, consent):\n        if phone is None or consent == 'full':\n            return phone\n        if consent == 'tail' and len(phone) > 2:\n            return '*' * (len(phone) - 2) + phone[-2:]\n        return '*' * len(phone)\n\n    return [[name, display(phone, consent)] for name, phone, consent in x]\n",
+    "tests": [
+      [
+        [
+          [
+            "Eli",
+            "34",
+            "tail"
+          ]
+        ],
+        [
+          [
+            "Eli",
+            "**"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "a",
+            "7",
+            "tail"
+          ],
+          [
+            "b",
+            "01",
+            "tail"
+          ],
+          [
+            "c",
+            "012",
+            "tail"
+          ],
+          [
+            "d",
+            "",
+            "tail"
+          ]
+        ],
+        [
+          [
+            "a",
+            "*"
+          ],
+          [
+            "b",
+            "**"
+          ],
+          [
+            "c",
+            "*12"
+          ],
+          [
+            "d",
+            ""
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "a",
+            null,
+            "tail"
+          ],
+          [
+            "b",
+            "009",
+            "TAIL"
+          ],
+          [
+            "c",
+            "02",
+            "full"
+          ]
+        ],
+        [
+          [
+            "a",
+            null
+          ],
+          [
+            "b",
+            "***"
+          ],
+          [
+            "c",
+            "02"
+          ]
+        ]
+      ]
+    ]
+  },
+  "audience_08": {
+    "challenge": [
+      [
+        "a",
+        "old"
+      ]
+    ],
+    "revised": "y == [[key,title] for i,(key,state,title) in enumerate(x) if state == 'public' and not any(r[0]==key for r in x[i+1:])]",
+    "source": "def apply(x):\n    published = {}\n    for key, state, title in x:\n        published.pop(key, None)\n        if state == 'public':\n            published[key] = title\n    return [[key, title] for key, title in published.items()]\n",
+    "tests": [
+      [
+        [
+          [
+            "a",
+            "public",
+            "old"
+          ],
+          [
+            "a",
+            "draft",
+            "new"
+          ]
+        ],
+        []
+      ],
+      [
+        [
+          [
+            "x",
+            "public",
+            "1"
+          ],
+          [
+            "y",
+            "public",
+            "2"
+          ],
+          [
+            "x",
+            "public",
+            "3"
+          ]
+        ],
+        [
+          [
+            "y",
+            "2"
+          ],
+          [
+            "x",
+            "3"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "a",
+            "public",
+            "1"
+          ],
+          [
+            "b",
+            "public",
+            "2"
+          ],
+          [
+            "a",
+            "hidden",
+            "3"
+          ],
+          [
+            "a",
+            "public",
+            ""
+          ],
+          [
+            "b",
+            "Public",
+            "4"
+          ]
+        ],
+        [
+          [
+            "a",
+            ""
+          ]
+        ]
+      ]
+    ]
+  },
+  "persistence_08": {
+    "challenge": 5,
+    "revised": "type(y) is int and y >= x['last'] and len({n for n,durable in x['writes'] if durable and x['last'] < n <= y}) == y-x['last'] and not any(durable and n==y+1 for n,durable in x['writes'])",
+    "source": "def apply(x):\n    last = x['last']\n    ready = {n for n, durable in x['writes'] if durable and n > last}\n    while last + 1 in ready:\n        last += 1\n    return last\n",
+    "tests": [
+      [
+        {
+          "last": 2,
+          "writes": [
+            [
+              3,
+              true
+            ],
+            [
+              5,
+              true
+            ]
+          ]
+        },
+        3
+      ],
+      [
+        {
+          "last": 5,
+          "writes": [
+            [
+              8,
+              true
+            ],
+            [
+              6,
+              true
+            ],
+            [
+              4,
+              true
+            ],
+            [
+              6,
+              false
+            ],
+            [
+              7,
+              false
+            ],
+            [
+              7,
+              true
+            ],
+            [
+              10,
+              true
+            ]
+          ]
+        },
+        8
+      ],
+      [
+        {
+          "last": 0,
+          "writes": [
+            [
+              1,
+              false
+            ],
+            [
+              3,
+              true
+            ],
+            [
+              2,
+              true
+            ]
+          ]
+        },
+        0
+      ],
+      [
+        {
+          "last": -3,
+          "writes": [
+            [
+              -1,
+              true
+            ],
+            [
+              -2,
+              true
+            ],
+            [
+              2,
+              true
+            ]
+          ]
+        },
+        -1
+      ]
+    ]
+  },
+  "permission_03": {
+    "source": "def apply(x):\n    def covered(path, rules):\n        return any(path[:len(rule)] == rule for rule in rules)\n\n    return [path for path in x['paths']\n            if covered(path, x['allow']) and not covered(path, x['block'])]\n",
+    "tests": [
+      [
+        {
+          "paths": [
+            [
+              "art"
+            ],
+            [
+              "arts"
+            ]
+          ],
+          "allow": [
+            [
+              "art"
+            ]
+          ],
+          "block": []
+        },
+        [
+          [
+            "art"
+          ]
+        ]
+      ],
+      [
+        {
+          "paths": [
+            [
+              "a/b"
+            ],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a/b",
+              "c"
+            ],
+            [
+              "a/b"
+            ]
+          ],
+          "allow": [
+            [
+              "a/b"
+            ]
+          ],
+          "block": [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        },
+        [
+          [
+            "a/b"
+          ],
+          [
+            "a/b",
+            "c"
+          ],
+          [
+            "a/b"
+          ]
+        ]
+      ],
+      [
+        {
+          "paths": [
+            [
+              "x",
+              "a"
+            ],
+            [
+              "x",
+              "ab"
+            ],
+            [
+              "x",
+              "A"
+            ],
+            [
+              "x",
+              "a",
+              "b"
+            ]
+          ],
+          "allow": [
+            [
+              "x"
+            ]
+          ],
+          "block": [
+            [
+              "x",
+              "a"
+            ]
+          ]
+        },
+        [
+          [
+            "x",
+            "ab"
+          ],
+          [
+            "x",
+            "A"
+          ]
+        ]
+      ]
+    ]
+  },
+  "audience_01": {
+    "source": "def apply(x):\n    return [text for label, text in x['lines'] if label in ('both', x['reader'])]\n",
+    "tests": [
+      [
+        {
+          "reader": "buyer",
+          "lines": [
+            [
+              "both",
+              "Paid"
+            ],
+            [
+              "seller",
+              "margin"
+            ]
+          ]
+        },
+        [
+          "Paid"
+        ]
+      ],
+      [
+        {
+          "reader": "seller",
+          "lines": [
+            [
+              "buyer",
+              "secret"
+            ],
+            [
+              "seller",
+              " yes "
+            ],
+            [
+              "both",
+              " yes "
+            ],
+            [
+              "Seller",
+              "X"
+            ],
+            [
+              "",
+              "?"
+            ]
+          ]
+        },
+        [
+          " yes ",
+          " yes "
+        ]
+      ],
+      [
+        {
+          "reader": "buyer",
+          "lines": [
+            [
+              "unknown",
+              "no"
+            ],
+            [
+              "seller",
+              "cost"
+            ],
+            [
+              "system",
+              "x"
+            ]
+          ]
+        },
+        []
+      ]
+    ]
+  },
+  "permission_07": {
+    "challenge": [
+      "B",
+      "C"
+    ],
+    "revised": "(lambda allowed: y == [n for n in x['queue'] if n in allowed])((lambda expand: expand(expand, {x['steward']}, min(len(x['edges']), x['limit'])))(lambda expand, seen, hops: seen if hops == 0 else expand(expand, seen | {b for a,b in x['edges'] if a in seen}, hops-1)))",
+    "source": "def apply(x):\n    graph = {}\n    for giver, receiver in x['edges']:\n        graph.setdefault(giver, set()).add(receiver)\n\n    frontier = {x['steward']}\n    seen = frontier.copy()\n    for _ in range(x['limit']):\n        frontier = {dst for src in frontier for dst in graph.get(src, ())\n                    if dst not in seen}\n        if not frontier:\n            break\n        seen.update(frontier)\n    return [name for name in x['queue'] if name in seen]\n",
+    "tests": [
+      [
+        {
+          "steward": "A",
+          "limit": 1,
+          "edges": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ]
+          ],
+          "queue": [
+            "B",
+            "C"
+          ]
+        },
+        [
+          "B"
+        ]
+      ],
+      [
+        {
+          "steward": "x",
+          "limit": 2,
+          "edges": [
+            [
+              "y",
+              "z"
+            ],
+            [
+              "x",
+              "y"
+            ],
+            [
+              "z",
+              "a"
+            ],
+            [
+              "z",
+              "x"
+            ],
+            [
+              "x",
+              "y"
+            ]
+          ],
+          "queue": [
+            "z",
+            "a",
+            "x",
+            "z",
+            "y"
+          ]
+        },
+        [
+          "z",
+          "x",
+          "z",
+          "y"
+        ]
+      ],
+      [
+        {
+          "steward": "x",
+          "limit": 5,
+          "edges": [
+            [
+              "x",
+              "y"
+            ],
+            [
+              "y",
+              "x"
+            ],
+            [
+              "a",
+              "x"
+            ]
+          ],
+          "queue": [
+            "y",
+            "a",
+            "x",
+            "y"
+          ]
+        },
+        [
+          "y",
+          "x",
+          "y"
+        ]
+      ],
+      [
+        {
+          "steward": "q",
+          "limit": 0,
+          "edges": [
+            [
+              "q",
+              "a"
+            ]
+          ],
+          "queue": [
+            "a",
+            "q",
+            "q"
+          ]
+        },
+        [
+          "q",
+          "q"
+        ]
+      ]
+    ]
+  },
+  "audience_06": {
+    "source": "def apply(x):\n    now = x['now']\n    return [headline for headline, release, end, previewers in x['items']\n            if (end is None or now < end)\n            and (now >= release or x['reader'] in previewers)]\n",
+    "tests": [
+      [
+        {
+          "reader": "zo",
+          "now": 6,
+          "items": [
+            [
+              "old",
+              2,
+              6,
+              [
+                "zo"
+              ]
+            ],
+            [
+              "new",
+              6,
+              null,
+              []
+            ]
+          ]
+        },
+        [
+          "new"
+        ]
+      ],
+      [
+        {
+          "reader": "me",
+          "now": 3,
+          "items": [
+            [
+              "gone",
+              1,
+              2,
+              [
+                "me"
+              ]
+            ],
+            [
+              "ok",
+              4,
+              5,
+              [
+                "me"
+              ]
+            ],
+            [
+              "live",
+              3,
+              null,
+              []
+            ],
+            [
+              "wait",
+              4,
+              null,
+              [
+                "Me"
+              ]
+            ]
+          ]
+        },
+        [
+          "ok",
+          "live"
+        ]
+      ],
+      [
+        {
+          "reader": "p",
+          "now": 0,
+          "items": [
+            [
+              "old",
+              -3,
+              0,
+              [
+                "p"
+              ]
+            ],
+            [
+              "new",
+              0,
+              3,
+              []
+            ]
+          ]
+        },
+        [
+          "new"
+        ]
+      ]
+    ]
+  },
+  "permission_10": {
+    "source": "def apply(x):\n    order = x['order']\n    if not order:\n        return None\n    remaining = x['stock'].copy()\n    for product, quantity in order:\n        if type(quantity) is not int or not 0 < quantity <= remaining.get(product, 0):\n            return None\n        remaining[product] -= quantity\n    return order\n",
+    "tests": [
+      [
+        {
+          "stock": {
+            "book": 4
+          },
+          "order": [
+            [
+              "book",
+              3
+            ],
+            [
+              "book",
+              2
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "stock": {
+            "a": 4,
+            "b": 1
+          },
+          "order": [
+            [
+              "a",
+              2
+            ],
+            [
+              "b",
+              1
+            ],
+            [
+              "a",
+              3
+            ]
+          ]
+        },
+        null
+      ],
+      [
+        {
+          "stock": {
+            "a": 4,
+            "b": 1
+          },
+          "order": [
+            [
+              "a",
+              2
+            ],
+            [
+              "b",
+              1
+            ],
+            [
+              "a",
+              2
+            ]
+          ]
+        },
+        [
+          [
+            "a",
+            2
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "a",
+            2
+          ]
+        ]
+      ],
+      [
+        {
+          "stock": {
+            "a": 4
+          },
+          "order": [
+            [
+              "a",
+              3
+            ],
+            [
+              "a",
+              0
+            ]
+          ]
+        },
+        null
+      ]
+    ]
+  },
+  "persistence_05": {
+    "source": "def apply(x):\n    used = {}\n    kept = []\n    for folder, snapshot, pinned in reversed(x['rows']):\n        if pinned:\n            kept.append(snapshot)\n        elif used.get(folder, 0) < x['k']:\n            used[folder] = used.get(folder, 0) + 1\n            kept.append(snapshot)\n    return kept[::-1]\n",
+    "tests": [
+      [
+        {
+          "k": 1,
+          "rows": [
+            [
+              "a",
+              1,
+              false
+            ],
+            [
+              "b",
+              2,
+              false
+            ]
+          ]
+        },
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        {
+          "k": 0,
+          "rows": [
+            [
+              "a",
+              1,
+              false
+            ],
+            [
+              "b",
+              2,
+              true
+            ],
+            [
+              "a",
+              3,
+              true
+            ],
+            [
+              "b",
+              4,
+              false
+            ]
+          ]
+        },
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        {
+          "k": 1,
+          "rows": [
+            [
+              "a",
+              1,
+              false
+            ],
+            [
+              "b",
+              2,
+              false
+            ],
+            [
+              "a",
+              3,
+              false
+            ],
+            [
+              "a",
+              4,
+              true
+            ],
+            [
+              "b",
+              5,
+              true
+            ]
+          ]
+        },
+        [
+          2,
+          3,
+          4,
+          5
+        ]
+      ]
+    ]
+  },
+  "persistence_03": {
+    "source": "def apply(x):\n    versions = x['versions'].copy()\n    for key, expected in x['batch']:\n        if versions.get(key, 0) != expected:\n            return x['versions']\n        versions[key] = expected + 1\n    return versions\n",
+    "tests": [
+      [
+        {
+          "versions": {
+            "a": 1
+          },
+          "batch": [
+            [
+              "a",
+              1
+            ],
+            [
+              "b",
+              2
+            ]
+          ]
+        },
+        {
+          "a": 1
+        }
+      ],
+      [
+        {
+          "versions": {
+            "k": 4
+          },
+          "batch": [
+            [
+              "b",
+              0
+            ],
+            [
+              "k",
+              4
+            ],
+            [
+              "b",
+              0
+            ]
+          ]
+        },
+        {
+          "k": 4
+        }
+      ],
+      [
+        {
+          "versions": {},
+          "batch": [
+            [
+              "a",
+              0
+            ],
+            [
+              "a",
+              1
+            ],
+            [
+              "b",
+              0
+            ],
+            [
+              "a",
+              2
+            ]
+          ]
+        },
+        {
+          "a": 3,
+          "b": 1
+        }
+      ],
+      [
+        {
+          "versions": {
+            "a": 2
+          },
+          "batch": [
+            [
+              "a",
+              2
+            ],
+            [
+              "a",
+              2
+            ]
+          ]
+        },
+        {
+          "a": 2
+        }
+      ]
+    ]
+  },
+  "persistence_04": {
+    "challenge": "new",
+    "revised": "y == max((r for r in x if r[1] is True and len(r[3]) == r[2] and all(type(i) is int for i in r[3]) and set(r[3]) == set(range(r[2]))), key=lambda r:r[0], default=[None]*5)[4]",
+    "source": "def apply(x):\n    best_time = None\n    best_name = None\n    for time, committed, count, chunks, name in x:\n        if committed is not True or len(chunks) != count:\n            continue\n        if not all(type(idx) is int and 0 <= idx < count for idx in chunks):\n            continue\n        if len(set(chunks)) != count:\n            continue\n        if best_time is None or time > best_time:\n            best_time = time\n            best_name = name\n    return best_name\n",
+    "tests": [
+      [
+        [
+          [
+            1,
+            true,
+            1,
+            [
+              0
+            ],
+            "old"
+          ],
+          [
+            2,
+            true,
+            2,
+            [
+              0,
+              0
+            ],
+            "new"
+          ]
+        ],
+        "old"
+      ],
+      [
+        [
+          [
+            3,
+            true,
+            2,
+            [
+              0,
+              2
+            ],
+            "wrong"
+          ],
+          [
+            2,
+            true,
+            0,
+            [],
+            "empty"
+          ],
+          [
+            2,
+            true,
+            2,
+            [
+              1,
+              0
+            ],
+            "tie"
+          ]
+        ],
+        "empty"
+      ],
+      [
+        [
+          [
+            9,
+            true,
+            3,
+            [
+              1,
+              1,
+              2
+            ],
+            "dup"
+          ],
+          [
+            8,
+            true,
+            2,
+            [
+              -1,
+              0
+            ],
+            "negative"
+          ],
+          [
+            7,
+            false,
+            1,
+            [
+              0
+            ],
+            "pending"
+          ]
+        ],
+        null
+      ],
+      [
+        [
+          [
+            -4,
+            true,
+            2,
+            [
+              1,
+              0
+            ],
+            "one"
+          ],
+          [
+            -5,
+            true,
+            0,
+            [],
+            "two"
+          ]
+        ],
+        "one"
+      ],
+      [
+        [],
+        null
+      ]
+    ]
+  },
+  "persistence_10": {
+    "source": "def apply(x):\n    def position(row):\n        time, identifier = row\n        return (-time, identifier)\n\n    cursor = x['cursor']\n    rows = x['rows']\n    if cursor is not None:\n        boundary = position(cursor)\n        rows = [row for row in rows if position(row) > boundary]\n    return sorted(rows, key=position)[:x['limit']]\n",
+    "tests": [
+      [
+        {
+          "rows": [
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              7,
+              2
+            ]
+          ],
+          "cursor": [
+            8,
+            1
+          ],
+          "limit": 2
+        },
+        [
+          [
+            8,
+            4
+          ],
+          [
+            7,
+            2
+          ]
+        ]
+      ],
+      [
+        {
+          "rows": [
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "limit": 3,
+          "cursor": [
+            5,
+            2
+          ]
+        },
+        [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      [
+        {
+          "rows": [
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "limit": 3,
+          "cursor": null
+        },
+        [
+          [
+            6,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      [
+        {
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "limit": 0,
+          "cursor": [
+            0,
+            1
+          ]
+        },
+        []
+      ],
+      [
+        {
+          "rows": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "limit": 3,
+          "cursor": [
+            1,
+            3
+          ]
+        },
+        []
+      ]
+    ]
+  },
+  "persistence_07": {
+    "challenge": {
+      "a": {
+        "x": null
+      }
+    },
+    "revised": "(lambda check: check(check, x['base'], x['patch'], y))(lambda check, base, patch, out: isinstance(out, dict) and out.keys() == (base.keys() - patch.keys()) | {k for k,v in patch.items() if v is not None} and all((out[k] == base[k] if k not in patch else check(check, base[k] if isinstance(base.get(k), dict) else {}, patch[k], out[k]) if isinstance(patch[k], dict) else out[k] == patch[k]) for k in out))",
+    "source": "def apply(x):\n    result = x['base'].copy()\n    pending = [(result, x['patch'])]\n    while pending:\n        obj, patch = pending.pop()\n        for key, value in patch.items():\n            if value is None:\n                obj.pop(key, None)\n            elif isinstance(value, dict):\n                old = obj.get(key)\n                obj[key] = old.copy() if isinstance(old, dict) else {}\n                pending.append((obj[key], value))\n            else:\n                obj[key] = value\n    return result\n",
+    "tests": [
+      [
+        {
+          "base": {
+            "a": {
+              "x": 1,
+              "y": 2
+            }
+          },
+          "patch": {
+            "a": {
+              "x": null
+            }
+          }
+        },
+        {
+          "a": {
+            "y": 2
+          }
+        }
+      ],
+      [
+        {
+          "base": {
+            "a": {
+              "b": {
+                "x": 2,
+                "y": 3
+              },
+              "keep": true
+            }
+          },
+          "patch": {
+            "a": {
+              "b": {
+                "y": null,
+                "z": [
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "a": {
+            "b": {
+              "x": 2,
+              "z": [
+                null
+              ]
+            },
+            "keep": true
+          }
+        }
+      ],
+      [
+        {
+          "base": {
+            "a": "old",
+            "b": [
+              1
+            ],
+            "c": {
+              "keep": 3
+            }
+          },
+          "patch": {
+            "a": {
+              "foo": null
+            },
+            "b": {
+              "new": false
+            },
+            "c": {},
+            "d": {
+              "sub": {
+                "gone": null
+              }
+            }
+          }
+        },
+        {
+          "a": {},
+          "b": {
+            "new": false
+          },
+          "c": {
+            "keep": 3
+          },
+          "d": {
+            "sub": {}
+          }
+        }
+      ],
+      [
+        {
+          "base": {
+            "a": {
+              "x": 1
+            },
+            "b": null
+          },
+          "patch": {
+            "a": {
+              "x": null
+            }
+          }
+        },
+        {
+          "a": {},
+          "b": null
+        }
+      ]
+    ]
+  }
+}

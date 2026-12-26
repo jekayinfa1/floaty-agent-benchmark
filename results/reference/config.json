@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "seed": 17,
+  "label": "reference",
+  "input": "controls",
+  "steps": 20,
+  "seconds": 60,
+  "node": "v26.11.1",
+  "platform": "darwin",
+  "caseCount": 24,
+  "browser": "145.0.7632.6"
+}

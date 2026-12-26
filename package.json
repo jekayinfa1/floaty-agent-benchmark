@@ -1,0 +1,12 @@
+{
+  "name": "floaty-agent-benchmark",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "benchmark": "node run.mjs"
+  },
+  "dependencies": {"playwright": "1.58.2"}
+}

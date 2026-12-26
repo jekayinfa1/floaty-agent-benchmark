@@ -1,0 +1,4325 @@
+{
+  "audience_01": [
+    {
+      "x": {
+        "reader": "seller",
+        "lines": [
+          [
+            "seller",
+            " "
+          ],
+          [
+            "both",
+            " ok "
+          ]
+        ]
+      },
+      "expected": [
+        " ",
+        " ok "
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "reader": "buyer",
+        "lines": [
+          [
+            "buyer",
+            ""
+          ],
+          [
+            "both",
+            "sent"
+          ]
+        ]
+      },
+      "expected": [
+        "",
+        "sent"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "reader": "seller",
+        "lines": [
+          [
+            "both",
+            "A"
+          ],
+          [
+            "seller",
+            "B"
+          ],
+          [
+            "both",
+            "A"
+          ]
+        ]
+      },
+      "expected": [
+        "A",
+        "B",
+        "A"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "reader": "seller",
+        "lines": [
+          [
+            "buyer",
+            "coupon"
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "reader": "buyer",
+        "lines": [
+          [
+            "BOTH",
+            "old"
+          ],
+          [
+            "both",
+            "new"
+          ]
+        ]
+      },
+      "expected": [
+        "new"
+      ],
+      "valid": false
+    },
+    {
+      "x": {
+        "reader": "seller",
+        "lines": [
+          [
+            "",
+            "oops"
+          ],
+          [
+            "staff",
+            "note"
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "audience_02": [
+    {
+      "x": {
+        "locale": "fr",
+        "cards": [
+          [
+            "fr",
+            false,
+            "X"
+          ],
+          [
+            "fr",
+            true,
+            "A"
+          ],
+          [
+            "fr",
+            true,
+            "B"
+          ]
+        ]
+      },
+      "expected": "A",
+      "valid": true
+    },
+    {
+      "x": {
+        "locale": "de",
+        "cards": [
+          [
+            "en",
+            true,
+            "A"
+          ],
+          [
+            "de",
+            true,
+            ""
+          ]
+        ]
+      },
+      "expected": "",
+      "valid": true
+    },
+    {
+      "x": {
+        "locale": "EN",
+        "cards": [
+          [
+            "en",
+            false,
+            "stub"
+          ],
+          [
+            "en",
+            true,
+            "OK"
+          ]
+        ]
+      },
+      "expected": "OK",
+      "valid": true
+    },
+    {
+      "x": {
+        "locale": "es",
+        "cards": [
+          [
+            "es",
+            false,
+            "Ya"
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "locale": "it",
+        "cards": [
+          [
+            "IT",
+            true,
+            "ciao"
+          ],
+          [
+            "en",
+            false,
+            "hello"
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "locale": "fr",
+        "cards": [
+          [
+            "fr-CA",
+            true,
+            "bien"
+          ],
+          [
+            "de",
+            true,
+            "ja"
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    }
+  ],
+  "audience_03": [
+    {
+      "x": [
+        [
+          "Al",
+          "902",
+          "tail"
+        ]
+      ],
+      "expected": [
+        [
+          "Al",
+          "*02"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "B",
+          "1",
+          "full"
+        ],
+        [
+          "B",
+          "0001",
+          "tail"
+        ]
+      ],
+      "expected": [
+        [
+          "B",
+          "1"
+        ],
+        [
+          "B",
+          "**01"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "C",
+          "00",
+          "full"
+        ],
+        [
+          "D",
+          null,
+          "tail"
+        ]
+      ],
+      "expected": [
+        [
+          "C",
+          "00"
+        ],
+        [
+          "D",
+          null
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "T",
+          "0",
+          "tail"
+        ]
+      ],
+      "expected": [
+        [
+          "T",
+          "*"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          "R",
+          "12",
+          "tail"
+        ],
+        [
+          "R",
+          "010",
+          "private"
+        ]
+      ],
+      "expected": [
+        [
+          "R",
+          "**"
+        ],
+        [
+          "R",
+          "***"
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          "Bo",
+          "98",
+          "TAIL"
+        ],
+        [
+          "U",
+          "",
+          "tail"
+        ]
+      ],
+      "expected": [
+        [
+          "Bo",
+          "**"
+        ],
+        [
+          "U",
+          ""
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "audience_04": [
+    {
+      "x": [
+        [
+          0,
+          true,
+          "a"
+        ],
+        [
+          1,
+          true,
+          "b"
+        ],
+        [
+          2,
+          false,
+          "c"
+        ],
+        [
+          0,
+          false,
+          "d"
+        ]
+      ],
+      "expected": [
+        "d"
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          0,
+          false,
+          "x"
+        ],
+        [
+          1,
+          true,
+          "y"
+        ],
+        [
+          2,
+          false,
+          "z"
+        ],
+        [
+          1,
+          false,
+          "w"
+        ],
+        [
+          2,
+          false,
+          "q"
+        ]
+      ],
+      "expected": [
+        "x",
+        "w",
+        "q"
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          0,
+          false,
+          "t"
+        ],
+        [
+          1,
+          false,
+          "s"
+        ],
+        [
+          2,
+          true,
+          "m"
+        ],
+        [
+          2,
+          false,
+          "n"
+        ],
+        [
+          0,
+          false,
+          "u"
+        ]
+      ],
+      "expected": [
+        "t",
+        "s",
+        "n",
+        "u"
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          0,
+          true,
+          "m"
+        ],
+        [
+          1,
+          false,
+          "n"
+        ],
+        [
+          2,
+          false,
+          "o"
+        ]
+      ],
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          0,
+          true,
+          "s"
+        ],
+        [
+          1,
+          true,
+          "x"
+        ],
+        [
+          1,
+          false,
+          "y"
+        ]
+      ],
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          0,
+          true,
+          "p"
+        ],
+        [
+          0,
+          true,
+          "q"
+        ],
+        [
+          1,
+          false,
+          "r"
+        ]
+      ],
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "audience_05": [
+    {
+      "x": {
+        "groups": [
+          "a",
+          "b"
+        ],
+        "posts": [
+          [
+            5,
+            [
+              "b"
+            ],
+            [
+              "x"
+            ]
+          ],
+          [
+            2,
+            [
+              "a",
+              "b"
+            ],
+            []
+          ]
+        ]
+      },
+      "expected": [
+        5,
+        2
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "groups": [],
+        "posts": [
+          [
+            0,
+            [
+              "*"
+            ],
+            [
+              "admin"
+            ]
+          ]
+        ]
+      },
+      "expected": [
+        0
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "groups": [
+          "hr"
+        ],
+        "posts": [
+          [
+            7,
+            [
+              "*"
+            ],
+            []
+          ],
+          [
+            5,
+            [
+              "it",
+              "hr"
+            ],
+            [
+              "IT"
+            ]
+          ]
+        ]
+      },
+      "expected": [
+        7,
+        5
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "groups": [
+          "ops"
+        ],
+        "posts": [
+          [
+            1,
+            [
+              "*"
+            ],
+            [
+              "*"
+            ]
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "groups": [],
+        "posts": [
+          [
+            2,
+            [
+              "*"
+            ],
+            [
+              "*"
+            ]
+          ],
+          [
+            4,
+            [],
+            []
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "groups": [
+          "pro",
+          "trial"
+        ],
+        "posts": [
+          [
+            8,
+            [
+              "guest",
+              "pro"
+            ],
+            [
+              "trial",
+              "guest"
+            ]
+          ],
+          [
+            2,
+            [
+              "trial"
+            ],
+            [
+              "pro"
+            ]
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "audience_06": [
+    {
+      "x": {
+        "reader": "eva",
+        "now": -1,
+        "items": [
+          [
+            "now",
+            -1,
+            0,
+            []
+          ],
+          [
+            "soon",
+            1,
+            3,
+            [
+              "eva"
+            ]
+          ]
+        ]
+      },
+      "expected": [
+        "now",
+        "soon"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "reader": "u",
+        "now": 8,
+        "items": [
+          [
+            "plan",
+            10,
+            null,
+            [
+              "x",
+              "u"
+            ]
+          ],
+          [
+            "done",
+            8,
+            null,
+            []
+          ]
+        ]
+      },
+      "expected": [
+        "plan",
+        "done"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "reader": "rex",
+        "now": 4,
+        "items": [
+          [
+            "A",
+            1,
+            5,
+            [
+              "rex"
+            ]
+          ],
+          [
+            "A",
+            4,
+            6,
+            []
+          ]
+        ]
+      },
+      "expected": [
+        "A",
+        "A"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "reader": "leo",
+        "now": 9,
+        "items": [
+          [
+            "X",
+            1,
+            8,
+            [
+              "leo"
+            ]
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "reader": "h",
+        "now": 0,
+        "items": [
+          [
+            "A",
+            -2,
+            0,
+            [
+              "h"
+            ]
+          ],
+          [
+            "B",
+            1,
+            null,
+            [
+              "H"
+            ]
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "reader": "ok",
+        "now": 4,
+        "items": [
+          [
+            "B",
+            3,
+            4,
+            [
+              "y",
+              "ok"
+            ]
+          ],
+          [
+            "C",
+            5,
+            8,
+            []
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "audience_07": [
+    {
+      "x": [
+        "w",
+        "<private>",
+        "x",
+        "<private>",
+        "y",
+        "</private>",
+        "z",
+        "</private>",
+        "!"
+      ],
+      "expected": "w!",
+      "valid": true
+    },
+    {
+      "x": [
+        "<private> text",
+        " ",
+        "</private>",
+        "ok"
+      ],
+      "expected": "<private> text ok",
+      "valid": true
+    },
+    {
+      "x": [
+        "one",
+        "<private>",
+        "a",
+        "</private>",
+        "two",
+        "<private>",
+        "b",
+        "</private>"
+      ],
+      "expected": "onetwo",
+      "valid": true
+    },
+    {
+      "x": [
+        "<private>",
+        "<private>",
+        "</private>",
+        "inner"
+      ],
+      "expected": "",
+      "valid": false
+    },
+    {
+      "x": [
+        "<private>",
+        "x",
+        "<private>",
+        "<private>",
+        "</private>",
+        "a",
+        "</private>",
+        "b",
+        "</private>"
+      ],
+      "expected": "",
+      "valid": false
+    },
+    {
+      "x": [
+        "</private>",
+        "<private>",
+        "<private>",
+        "</private>",
+        "tail",
+        "</private>"
+      ],
+      "expected": "",
+      "valid": false
+    }
+  ],
+  "audience_08": [
+    {
+      "x": [
+        [
+          "a",
+          "public",
+          "A"
+        ],
+        [
+          "b",
+          "public",
+          "B"
+        ],
+        [
+          "a",
+          "public",
+          "C"
+        ]
+      ],
+      "expected": [
+        [
+          "b",
+          "B"
+        ],
+        [
+          "a",
+          "C"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "x",
+          "gone",
+          ""
+        ],
+        [
+          "x",
+          "public",
+          ""
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          ""
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "a",
+          "draft",
+          "q"
+        ],
+        [
+          "b",
+          "public",
+          "B"
+        ],
+        [
+          "a",
+          "public",
+          "A"
+        ],
+        [
+          "b",
+          "public",
+          "Z"
+        ]
+      ],
+      "expected": [
+        [
+          "a",
+          "A"
+        ],
+        [
+          "b",
+          "Z"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "1",
+          "public",
+          "A"
+        ],
+        [
+          "1",
+          "deleted",
+          "A"
+        ]
+      ],
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          "a",
+          "public",
+          "X"
+        ],
+        [
+          "b",
+          "draft",
+          "Y"
+        ],
+        [
+          "a",
+          "PUBLIC",
+          "Q"
+        ]
+      ],
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          "s",
+          "public",
+          "a"
+        ],
+        [
+          "s",
+          "private",
+          "b"
+        ],
+        [
+          "s",
+          "public",
+          "c"
+        ],
+        [
+          "s",
+          "gone",
+          "d"
+        ]
+      ],
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "audience_09": [
+    {
+      "x": {
+        "to": [
+          "A@a",
+          " a@A ",
+          "B@b"
+        ],
+        "stop": []
+      },
+      "expected": [
+        "A@a",
+        "B@b"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "to": [
+          "Straße@a",
+          "STRASSE@A",
+          "other"
+        ],
+        "stop": [
+          "nobody"
+        ]
+      },
+      "expected": [
+        "Straße@a",
+        "other"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "to": [
+          "  G@z\t",
+          "q",
+          "Q",
+          "g@Z"
+        ],
+        "stop": [
+          "Q "
+        ]
+      },
+      "expected": [
+        "G@z"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "to": [
+          "AB@A"
+        ],
+        "stop": [
+          " ab@a "
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "to": [
+          "ß@a",
+          "SS@A",
+          " "
+        ],
+        "stop": [
+          "ss@a"
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "to": [
+          " A@a",
+          "B@b ",
+          "\t"
+        ],
+        "stop": [
+          "a@A",
+          "B@b\n"
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "audience_10": [
+    {
+      "x": {
+        "k": 2,
+        "rows": [
+          [
+            "A",
+            "x",
+            7
+          ],
+          [
+            "A",
+            "y",
+            4
+          ],
+          [
+            "A",
+            "x",
+            -4
+          ]
+        ]
+      },
+      "expected": {
+        "A": 0
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "k": 1,
+        "rows": [
+          [
+            "X",
+            "a",
+            1
+          ],
+          [
+            "Y",
+            "a",
+            3
+          ],
+          [
+            "X",
+            "a",
+            9
+          ]
+        ]
+      },
+      "expected": {
+        "X": 9,
+        "Y": 3
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "k": 2,
+        "rows": [
+          [
+            "t",
+            "a",
+            1
+          ],
+          [
+            "t",
+            "b",
+            -1
+          ],
+          [
+            "u",
+            "b",
+            -4
+          ],
+          [
+            "u",
+            "a",
+            1
+          ],
+          [
+            "t",
+            "c",
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "t": 2,
+        "u": -3
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "k": 3,
+        "rows": [
+          [
+            "g",
+            "u",
+            9
+          ],
+          [
+            "g",
+            "v",
+            2
+          ],
+          [
+            "g",
+            "v",
+            8
+          ]
+        ]
+      },
+      "expected": {},
+      "valid": false
+    },
+    {
+      "x": {
+        "k": 2,
+        "rows": [
+          [
+            "a",
+            "q",
+            0
+          ],
+          [
+            "b",
+            "q",
+            9
+          ],
+          [
+            "a",
+            "q",
+            -4
+          ]
+        ]
+      },
+      "expected": {},
+      "valid": false
+    },
+    {
+      "x": {
+        "k": 3,
+        "rows": [
+          [
+            "L",
+            "x",
+            1
+          ],
+          [
+            "L",
+            "x",
+            2
+          ],
+          [
+            "L",
+            "x",
+            3
+          ],
+          [
+            "L",
+            "x",
+            0
+          ]
+        ]
+      },
+      "expected": {},
+      "valid": false
+    }
+  ],
+  "permission_01": [
+    {
+      "x": [
+        "edit:a:b",
+        "confirm",
+        "print",
+        "confirm",
+        "print"
+      ],
+      "expected": [
+        "a:b",
+        "a:b"
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        "edit:x",
+        "confirm",
+        "confirm",
+        "print",
+        "print"
+      ],
+      "expected": [
+        "x"
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        "edit:u",
+        "confirm",
+        "edit:z",
+        "print",
+        "confirm",
+        "print"
+      ],
+      "expected": [
+        "z"
+      ],
+      "valid": true
+    },
+    {
+      "x": [
+        "edit:q",
+        "confirm",
+        "edit:q",
+        "print"
+      ],
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": [
+        "edit:p",
+        "confirm",
+        "edit:",
+        "print"
+      ],
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": [
+        "confirm",
+        "edit:a",
+        "print",
+        "cancel",
+        "print"
+      ],
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "permission_02": [
+    {
+      "x": {
+        "request": [
+          2,
+          8
+        ],
+        "slots": [
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "expected": [
+        2,
+        8
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "request": [
+          1,
+          10
+        ],
+        "slots": [
+          [
+            0,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            6,
+            11
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        10
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "request": [
+          -2,
+          0
+        ],
+        "slots": [
+          [
+            -4,
+            1
+          ],
+          [
+            -2,
+            -1
+          ]
+        ]
+      },
+      "expected": [
+        -2,
+        0
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "request": [
+          0,
+          8
+        ],
+        "slots": [
+          [
+            3,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "request": [
+          4,
+          4
+        ],
+        "slots": [
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "request": [
+          3,
+          6
+        ],
+        "slots": [
+          [
+            6,
+            7
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    }
+  ],
+  "permission_03": [
+    {
+      "x": {
+        "paths": [
+          [
+            "road",
+            "toll"
+          ],
+          [
+            "road",
+            "tool"
+          ]
+        ],
+        "allow": [
+          [
+            "road"
+          ]
+        ],
+        "block": [
+          [
+            "road",
+            "to"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "road",
+          "toll"
+        ],
+        [
+          "road",
+          "tool"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "paths": [
+          [
+            "a/b"
+          ],
+          [
+            "a/b"
+          ]
+        ],
+        "allow": [
+          [
+            "a/b"
+          ]
+        ],
+        "block": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "a/b"
+        ],
+        [
+          "a/b"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "paths": [
+          [
+            "Q",
+            "a"
+          ],
+          [
+            "Q"
+          ]
+        ],
+        "allow": [
+          [
+            "Q"
+          ]
+        ],
+        "block": [
+          [
+            "q"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "Q",
+          "a"
+        ],
+        [
+          "Q"
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "paths": [
+          [
+            "aa",
+            "b"
+          ]
+        ],
+        "allow": [
+          [
+            "a"
+          ]
+        ],
+        "block": []
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "paths": [
+          [
+            "foo",
+            "bar"
+          ]
+        ],
+        "allow": [
+          [
+            "foo/bar"
+          ]
+        ],
+        "block": []
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "paths": [
+          [
+            "m",
+            "x"
+          ],
+          [
+            "m"
+          ]
+        ],
+        "allow": [
+          [
+            "m",
+            "x"
+          ],
+          [
+            "m"
+          ]
+        ],
+        "block": [
+          [
+            "m"
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "permission_04": [
+    {
+      "x": {
+        "capacity": 3,
+        "requests": [
+          [
+            "X",
+            6
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "Y",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        "X",
+        "Y"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "capacity": 3,
+        "requests": [
+          [
+            "q",
+            2
+          ],
+          [
+            "z",
+            0
+          ],
+          [
+            "q",
+            1
+          ],
+          [
+            "a",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        "q",
+        "a"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "capacity": 2,
+        "requests": [
+          [
+            "s",
+            -2
+          ],
+          [
+            "p",
+            3
+          ],
+          [
+            "s",
+            2
+          ]
+        ]
+      },
+      "expected": [
+        "s"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "capacity": 0,
+        "requests": [
+          [
+            "f",
+            0
+          ],
+          [
+            "z",
+            1
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "capacity": 1,
+        "requests": [
+          [
+            "z",
+            -5
+          ],
+          [
+            "u",
+            3
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "capacity": 4,
+        "requests": [
+          [
+            "u",
+            6
+          ],
+          [
+            "a",
+            0
+          ],
+          [
+            "a",
+            5
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "permission_05": [
+    {
+      "x": {
+        "id": "v",
+        "author": "u",
+        "reviewers": [
+          "c",
+          "b"
+        ],
+        "votes": [
+          [
+            "b",
+            true
+          ],
+          [
+            "c",
+            false
+          ],
+          [
+            "c",
+            true
+          ]
+        ]
+      },
+      "expected": "v",
+      "valid": true
+    },
+    {
+      "x": {
+        "id": "t",
+        "author": "a",
+        "reviewers": [
+          "a",
+          "b",
+          "c"
+        ],
+        "votes": [
+          [
+            "a",
+            false
+          ],
+          [
+            "b",
+            true
+          ],
+          [
+            "c",
+            true
+          ],
+          [
+            "x",
+            false
+          ]
+        ]
+      },
+      "expected": "t",
+      "valid": true
+    },
+    {
+      "x": {
+        "id": "y",
+        "author": "K",
+        "reviewers": [
+          "1",
+          "2",
+          "3"
+        ],
+        "votes": [
+          [
+            "1",
+            true
+          ],
+          [
+            "2",
+            true
+          ],
+          [
+            "3",
+            true
+          ],
+          [
+            "1",
+            false
+          ]
+        ]
+      },
+      "expected": "y",
+      "valid": true
+    },
+    {
+      "x": {
+        "id": "d",
+        "author": "A",
+        "reviewers": [
+          "A",
+          "B"
+        ],
+        "votes": [
+          [
+            "A",
+            true
+          ],
+          [
+            "B",
+            true
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "id": "m",
+        "author": "C",
+        "reviewers": [
+          "A",
+          "B"
+        ],
+        "votes": [
+          [
+            "A",
+            true
+          ],
+          [
+            "B",
+            true
+          ],
+          [
+            "B",
+            false
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "id": "n",
+        "author": "t",
+        "reviewers": [
+          "q",
+          "q"
+        ],
+        "votes": [
+          [
+            "q",
+            true
+          ],
+          [
+            "q",
+            true
+          ],
+          [
+            "z",
+            true
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    }
+  ],
+  "permission_06": [
+    {
+      "x": {
+        "grants": [
+          [
+            "a",
+            0,
+            "*",
+            0
+          ],
+          [
+            "a",
+            0,
+            "go",
+            3
+          ]
+        ],
+        "jobs": [
+          [
+            8,
+            "a",
+            0,
+            "go",
+            0
+          ],
+          [
+            2,
+            "a",
+            0,
+            "go",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        8,
+        2
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "grants": [
+          [
+            "m",
+            1,
+            "p",
+            1
+          ],
+          [
+            "m",
+            1,
+            "p",
+            4
+          ]
+        ],
+        "jobs": [
+          [
+            9,
+            "m",
+            1,
+            "p",
+            4
+          ],
+          [
+            1,
+            "m",
+            1,
+            "p",
+            4
+          ]
+        ]
+      },
+      "expected": [
+        9,
+        1
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "grants": [
+          [
+            "x",
+            2,
+            "*",
+            4
+          ]
+        ],
+        "jobs": [
+          [
+            1,
+            "x",
+            2,
+            "x",
+            2
+          ],
+          [
+            2,
+            "x",
+            2,
+            "y",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        2
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "grants": [
+          [
+            "x",
+            3,
+            "a",
+            2
+          ],
+          [
+            "x",
+            3,
+            "b",
+            6
+          ]
+        ],
+        "jobs": [
+          [
+            1,
+            "x",
+            3,
+            "a",
+            5
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "grants": [
+          [
+            "q",
+            1,
+            "*",
+            1
+          ],
+          [
+            "a",
+            1,
+            "*",
+            6
+          ]
+        ],
+        "jobs": [
+          [
+            2,
+            "q",
+            1,
+            "p",
+            4
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "grants": [
+          [
+            "q",
+            1,
+            "p",
+            2
+          ],
+          [
+            "q",
+            1,
+            "p",
+            3
+          ]
+        ],
+        "jobs": [
+          [
+            8,
+            "q",
+            1,
+            "p",
+            4
+          ],
+          [
+            6,
+            "q",
+            2,
+            "p",
+            1
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "permission_07": [
+    {
+      "x": {
+        "steward": "m",
+        "limit": 2,
+        "edges": [
+          [
+            "n",
+            "o"
+          ],
+          [
+            "m",
+            "n"
+          ]
+        ],
+        "queue": [
+          "o",
+          "n",
+          "o"
+        ]
+      },
+      "expected": [
+        "o",
+        "n",
+        "o"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "steward": "A",
+        "limit": 3,
+        "edges": [
+          [
+            "C",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "A"
+          ]
+        ],
+        "queue": [
+          "D",
+          "A"
+        ]
+      },
+      "expected": [
+        "D",
+        "A"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "steward": "s",
+        "limit": 2,
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "s",
+            "b"
+          ],
+          [
+            "s",
+            "a"
+          ]
+        ],
+        "queue": [
+          "c",
+          "a",
+          "s"
+        ]
+      },
+      "expected": [
+        "c",
+        "a",
+        "s"
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "steward": "p",
+        "limit": 1,
+        "edges": [
+          [
+            "p",
+            "q"
+          ],
+          [
+            "q",
+            "r"
+          ],
+          [
+            "r",
+            "p"
+          ]
+        ],
+        "queue": [
+          "r"
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "steward": "z",
+        "limit": 2,
+        "edges": [
+          [
+            "z",
+            "a"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "queue": [
+          "c",
+          "x"
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "steward": "m",
+        "limit": 4,
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ],
+          [
+            "b",
+            "m"
+          ]
+        ],
+        "queue": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "permission_08": [
+    {
+      "x": {
+        "open": 1300,
+        "close": 80,
+        "exceptions": [
+          10
+        ],
+        "visits": [
+          0,
+          1300,
+          1439,
+          10,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        1300,
+        1439,
+        0
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "open": 100,
+        "close": 0,
+        "exceptions": [],
+        "visits": [
+          100,
+          0,
+          101,
+          1439
+        ]
+      },
+      "expected": [
+        100,
+        101,
+        1439
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "open": 10,
+        "close": 30,
+        "exceptions": [
+          29
+        ],
+        "visits": [
+          10,
+          29,
+          11,
+          10
+        ]
+      },
+      "expected": [
+        10,
+        11,
+        10
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "open": 600,
+        "close": 600,
+        "exceptions": [],
+        "visits": [
+          599,
+          600,
+          601
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "open": 1439,
+        "close": 1,
+        "exceptions": [
+          1439,
+          0
+        ],
+        "visits": [
+          0,
+          1439,
+          1,
+          2
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "open": 50,
+        "close": 70,
+        "exceptions": [
+          50
+        ],
+        "visits": [
+          50,
+          70,
+          70
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "permission_09": [
+    {
+      "x": {
+        "exhibit": "G",
+        "tags": [
+          "vip"
+        ],
+        "rules": [
+          [
+            "*",
+            "deny"
+          ],
+          [
+            "vip",
+            "allow"
+          ],
+          [
+            "x",
+            "deny"
+          ]
+        ]
+      },
+      "expected": "G",
+      "valid": true
+    },
+    {
+      "x": {
+        "exhibit": "B",
+        "tags": [],
+        "rules": [
+          [
+            "*",
+            "deny"
+          ],
+          [
+            "*",
+            "allow"
+          ]
+        ]
+      },
+      "expected": "B",
+      "valid": true
+    },
+    {
+      "x": {
+        "exhibit": "F",
+        "tags": [
+          "a",
+          "b"
+        ],
+        "rules": [
+          [
+            "a",
+            "deny"
+          ],
+          [
+            "b",
+            "allow"
+          ]
+        ]
+      },
+      "expected": "F",
+      "valid": true
+    },
+    {
+      "x": {
+        "exhibit": "P",
+        "tags": [
+          "a"
+        ],
+        "rules": [
+          [
+            "a",
+            "allow"
+          ],
+          [
+            "*",
+            "deny"
+          ],
+          [
+            "b",
+            "allow"
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "exhibit": "S",
+        "tags": [
+          "x"
+        ],
+        "rules": [
+          [
+            "x",
+            "allow"
+          ],
+          [
+            "x",
+            "deny"
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "exhibit": "T",
+        "tags": [],
+        "rules": []
+      },
+      "expected": null,
+      "valid": false
+    }
+  ],
+  "permission_10": [
+    {
+      "x": {
+        "stock": {
+          "z": 3
+        },
+        "order": [
+          [
+            "z",
+            1
+          ],
+          [
+            "z",
+            2
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "z",
+          1
+        ],
+        [
+          "z",
+          2
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "stock": {
+          "A": 2,
+          "a": 2
+        },
+        "order": [
+          [
+            "a",
+            1
+          ],
+          [
+            "A",
+            2
+          ],
+          [
+            "a",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          1
+        ],
+        [
+          "A",
+          2
+        ],
+        [
+          "a",
+          1
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "stock": {
+          "b": 8,
+          "c": 0
+        },
+        "order": [
+          [
+            "b",
+            2
+          ],
+          [
+            "b",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "b",
+          2
+        ],
+        [
+          "b",
+          3
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "stock": {
+          "a": 3,
+          "b": 9
+        },
+        "order": [
+          [
+            "a",
+            2
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "a",
+            2
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "stock": {
+          "A": 2
+        },
+        "order": [
+          [
+            "A",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "A",
+            1
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "stock": {
+          "Q": 2
+        },
+        "order": [
+          [
+            "Q",
+            2
+          ],
+          [
+            "Q",
+            -1
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    }
+  ],
+  "persistence_01": [
+    {
+      "x": {
+        "owner": "b",
+        "id": 0,
+        "files": [
+          [
+            "b",
+            0,
+            0
+          ]
+        ],
+        "history": [
+          [
+            "a",
+            0,
+            3
+          ],
+          [
+            "b",
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        "b",
+        0,
+        0
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "owner": "p",
+        "id": 3,
+        "files": [
+          [
+            "p",
+            2,
+            4
+          ],
+          [
+            "p",
+            3,
+            5
+          ]
+        ],
+        "history": [
+          [
+            "p",
+            3,
+            5
+          ],
+          [
+            "p",
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        "p",
+        3,
+        5
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "owner": "r",
+        "id": 4,
+        "files": [
+          [
+            "r",
+            4,
+            2
+          ],
+          [
+            "x",
+            4,
+            2
+          ]
+        ],
+        "history": [
+          [
+            "x",
+            4,
+            2
+          ],
+          [
+            "r",
+            4,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        "r",
+        4,
+        2
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "owner": "a",
+        "id": 2,
+        "files": [
+          [
+            "a",
+            2,
+            3
+          ]
+        ],
+        "history": [
+          [
+            "a",
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "owner": "m",
+        "id": 6,
+        "files": [
+          [
+            "m",
+            6,
+            1
+          ]
+        ],
+        "history": [
+          [
+            "m",
+            6,
+            1
+          ],
+          [
+            "m",
+            6,
+            1
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": {
+        "owner": "c",
+        "id": 8,
+        "files": [
+          [
+            "c",
+            8,
+            1
+          ],
+          [
+            "c",
+            8,
+            2
+          ]
+        ],
+        "history": [
+          [
+            "c",
+            8,
+            2
+          ]
+        ]
+      },
+      "expected": null,
+      "valid": false
+    }
+  ],
+  "persistence_02": [
+    {
+      "x": [
+        [
+          "m",
+          3,
+          0
+        ],
+        [
+          "m",
+          -1,
+          9
+        ],
+        [
+          "z",
+          1,
+          false
+        ]
+      ],
+      "expected": {
+        "m": 0,
+        "z": false
+      },
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "s",
+          4,
+          null
+        ],
+        [
+          "s",
+          4,
+          ""
+        ]
+      ],
+      "expected": {
+        "s": ""
+      },
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "x",
+          -2,
+          "Y"
+        ],
+        [
+          "y",
+          3,
+          "z"
+        ],
+        [
+          "x",
+          -3,
+          null
+        ]
+      ],
+      "expected": {
+        "x": "Y",
+        "y": "z"
+      },
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          "s",
+          3,
+          null
+        ],
+        [
+          "s",
+          2,
+          "b"
+        ],
+        [
+          "s",
+          0,
+          "c"
+        ]
+      ],
+      "expected": {},
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          "a",
+          0,
+          "x"
+        ],
+        [
+          "a",
+          2,
+          null
+        ],
+        [
+          "a",
+          1,
+          "y"
+        ],
+        [
+          "b",
+          0,
+          null
+        ]
+      ],
+      "expected": {},
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          "q",
+          -1,
+          null
+        ],
+        [
+          "q",
+          -2,
+          0
+        ]
+      ],
+      "expected": {},
+      "valid": false
+    }
+  ],
+  "persistence_03": [
+    {
+      "x": {
+        "versions": {},
+        "batch": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "x": 2
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "versions": {
+          "a": 7,
+          "b": 5
+        },
+        "batch": [
+          [
+            "b",
+            5
+          ],
+          [
+            "b",
+            6
+          ],
+          [
+            "a",
+            7
+          ]
+        ]
+      },
+      "expected": {
+        "a": 8,
+        "b": 7
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "versions": {
+          "q": 3
+        },
+        "batch": [
+          [
+            "n",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "q": 3,
+        "n": 1
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "versions": {},
+        "batch": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            0
+          ]
+        ]
+      },
+      "expected": {},
+      "valid": false
+    },
+    {
+      "x": {
+        "versions": {
+          "r": 2
+        },
+        "batch": [
+          [
+            "m",
+            0
+          ],
+          [
+            "r",
+            2
+          ],
+          [
+            "r",
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "r": 2
+      },
+      "valid": false
+    },
+    {
+      "x": {
+        "versions": {
+          "b": 5
+        },
+        "batch": [
+          [
+            "b",
+            5
+          ],
+          [
+            "c",
+            1
+          ],
+          [
+            "z",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "b": 5
+      },
+      "valid": false
+    }
+  ],
+  "persistence_04": [
+    {
+      "x": [
+        [
+          0,
+          true,
+          0,
+          [],
+          "none"
+        ],
+        [
+          1,
+          true,
+          1,
+          [
+            2
+          ],
+          "gap"
+        ]
+      ],
+      "expected": "none",
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          9,
+          true,
+          2,
+          [
+            1,
+            0
+          ],
+          "z"
+        ],
+        [
+          9,
+          true,
+          1,
+          [
+            0
+          ],
+          "a"
+        ]
+      ],
+      "expected": "z",
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          8,
+          true,
+          1,
+          [
+            0
+          ],
+          "A"
+        ],
+        [
+          6,
+          true,
+          2,
+          [
+            0,
+            1
+          ],
+          "B"
+        ],
+        [
+          11,
+          true,
+          3,
+          [
+            1,
+            2,
+            2
+          ],
+          "C"
+        ]
+      ],
+      "expected": "A",
+      "valid": true
+    },
+    {
+      "x": [
+        [
+          1,
+          true,
+          2,
+          [
+            -1,
+            0
+          ],
+          "bad"
+        ]
+      ],
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          6,
+          true,
+          2,
+          [
+            0,
+            2
+          ],
+          "out"
+        ],
+        [
+          3,
+          false,
+          1,
+          [
+            0
+          ],
+          "pending"
+        ]
+      ],
+      "expected": null,
+      "valid": false
+    },
+    {
+      "x": [
+        [
+          2,
+          true,
+          3,
+          [
+            0,
+            1,
+            1
+          ],
+          "dup"
+        ],
+        [
+          4,
+          true,
+          2,
+          [
+            0,
+            1,
+            2
+          ],
+          "extra"
+        ]
+      ],
+      "expected": null,
+      "valid": false
+    }
+  ],
+  "persistence_05": [
+    {
+      "x": {
+        "k": 1,
+        "rows": [
+          [
+            "a",
+            8,
+            false
+          ],
+          [
+            "b",
+            2,
+            true
+          ],
+          [
+            "b",
+            4,
+            false
+          ],
+          [
+            "a",
+            9,
+            true
+          ]
+        ]
+      },
+      "expected": [
+        8,
+        2,
+        4,
+        9
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "k": 2,
+        "rows": [
+          [
+            "i",
+            1,
+            false
+          ],
+          [
+            "o",
+            2,
+            false
+          ],
+          [
+            "i",
+            3,
+            false
+          ],
+          [
+            "i",
+            4,
+            false
+          ]
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "k": 3,
+        "rows": [
+          [
+            "q",
+            7,
+            true
+          ],
+          [
+            "q",
+            6,
+            true
+          ],
+          [
+            "q",
+            1,
+            false
+          ]
+        ]
+      },
+      "expected": [
+        7,
+        6,
+        1
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "k": 0,
+        "rows": [
+          [
+            "a",
+            2,
+            false
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "k": 0,
+        "rows": [
+          [
+            "q",
+            3,
+            true
+          ],
+          [
+            "r",
+            8,
+            false
+          ],
+          [
+            "q",
+            7,
+            false
+          ]
+        ]
+      },
+      "expected": [
+        3
+      ],
+      "valid": false
+    },
+    {
+      "x": {
+        "k": 0,
+        "rows": [
+          [
+            "a",
+            2,
+            false
+          ],
+          [
+            "a",
+            3,
+            false
+          ],
+          [
+            "b",
+            4,
+            false
+          ]
+        ]
+      },
+      "expected": [],
+      "valid": false
+    }
+  ],
+  "persistence_06": [
+    {
+      "x": {
+        "ledger": [
+          [
+            "a",
+            1,
+            8
+          ]
+        ],
+        "entry": [
+          "b",
+          1,
+          8
+        ]
+      },
+      "expected": [
+        "saved",
+        [
+          [
+            "a",
+            1,
+            8
+          ],
+          [
+            "b",
+            1,
+            8
+          ]
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "ledger": [
+          [
+            "b",
+            1,
+            5
+          ],
+          [
+            "a",
+            1,
+            8
+          ]
+        ],
+        "entry": [
+          "a",
+          1,
+          8
+        ]
+      },
+      "expected": [
+        "repeat",
+        [
+          [
+            "b",
+            1,
+            5
+          ],
+          [
+            "a",
+            1,
+            8
+          ]
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "ledger": [
+          [
+            "z",
+            3,
+            2
+          ]
+        ],
+        "entry": [
+          "z",
+          2,
+          2
+        ]
+      },
+      "expected": [
+        "saved",
+        [
+          [
+            "z",
+            3,
+            2
+          ],
+          [
+            "z",
+            2,
+            2
+          ]
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "ledger": [
+          [
+            "r",
+            7,
+            0
+          ]
+        ],
+        "entry": [
+          "r",
+          7,
+          1
+        ]
+      },
+      "expected": [
+        "conflict",
+        [
+          [
+            "r",
+            7,
+            0
+          ]
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "x": {
+        "ledger": [
+          [
+            "x",
+            1,
+            5
+          ],
+          [
+            "y",
+            1,
+            3
+          ]
+        ],
+        "entry": [
+          "y",
+          1,
+          5
+        ]
+      },
+      "expected": [
+        "conflict",
+        [
+          [
+            "x",
+            1,
+            5
+          ],
+          [
+            "y",
+            1,
+            3
+          ]
+        ]
+      ],
+      "valid": false
+    },
+    {
+      "x": {
+        "ledger": [
+          [
+            "s",
+            0,
+            4
+          ],
+          [
+            "s",
+            1,
+            2
+          ]
+        ],
+        "entry": [
+          "s",
+          0,
+          0
+        ]
+      },
+      "expected": [
+        "conflict",
+        [
+          [
+            "s",
+            0,
+            4
+          ],
+          [
+            "s",
+            1,
+            2
+          ]
+        ]
+      ],
+      "valid": false
+    }
+  ],
+  "persistence_07": [
+    {
+      "x": {
+        "base": {
+          "u": {
+            "n": {
+              "s": 1
+            }
+          }
+        },
+        "patch": {
+          "u": {
+            "n": {
+              "b": false
+            }
+          }
+        }
+      },
+      "expected": {
+        "u": {
+          "n": {
+            "s": 1,
+            "b": false
+          }
+        }
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "base": {
+          "x": 4
+        },
+        "patch": {
+          "x": {
+            "p": 1
+          }
+        }
+      },
+      "expected": {
+        "x": {
+          "p": 1
+        }
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "base": {
+          "x": {
+            "y": 2
+          },
+          "b": 3
+        },
+        "patch": {
+          "x": {},
+          "b": []
+        }
+      },
+      "expected": {
+        "x": {
+          "y": 2
+        },
+        "b": []
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "base": {},
+        "patch": {
+          "new": {
+            "old": null
+          }
+        }
+      },
+      "expected": {
+        "new": {}
+      },
+      "valid": false
+    },
+    {
+      "x": {
+        "base": {
+          "a": {
+            "b": {
+              "x": 1
+            }
+          }
+        },
+        "patch": {
+          "a": {
+            "b": {
+              "x": null
+            }
+          }
+        }
+      },
+      "expected": {
+        "a": {
+          "b": {}
+        }
+      },
+      "valid": false
+    },
+    {
+      "x": {
+        "base": {
+          "v": [
+            1
+          ]
+        },
+        "patch": {
+          "v": {
+            "gone": null
+          },
+          "z": null
+        }
+      },
+      "expected": {
+        "v": {}
+      },
+      "valid": false
+    }
+  ],
+  "persistence_08": [
+    {
+      "x": {
+        "last": 3,
+        "writes": [
+          [
+            6,
+            true
+          ],
+          [
+            5,
+            true
+          ],
+          [
+            4,
+            true
+          ]
+        ]
+      },
+      "expected": 6,
+      "valid": true
+    },
+    {
+      "x": {
+        "last": 1,
+        "writes": [
+          [
+            2,
+            false
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      "expected": 3,
+      "valid": true
+    },
+    {
+      "x": {
+        "last": 0,
+        "writes": [
+          [
+            1,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            0,
+            true
+          ]
+        ]
+      },
+      "expected": 1,
+      "valid": true
+    },
+    {
+      "x": {
+        "last": 4,
+        "writes": [
+          [
+            6,
+            true
+          ],
+          [
+            7,
+            true
+          ]
+        ]
+      },
+      "expected": 4,
+      "valid": false
+    },
+    {
+      "x": {
+        "last": 7,
+        "writes": [
+          [
+            8,
+            false
+          ],
+          [
+            9,
+            true
+          ],
+          [
+            7,
+            true
+          ]
+        ]
+      },
+      "expected": 7,
+      "valid": false
+    },
+    {
+      "x": {
+        "last": 0,
+        "writes": [
+          [
+            0,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            1,
+            false
+          ]
+        ]
+      },
+      "expected": 0,
+      "valid": false
+    }
+  ],
+  "persistence_09": [
+    {
+      "x": {
+        "files": {
+          "p": 2,
+          "q": 1
+        },
+        "moves": [
+          [
+            "p",
+            "q"
+          ],
+          [
+            "q",
+            "r"
+          ]
+        ]
+      },
+      "expected": {
+        "q": 2,
+        "r": 1
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "files": {
+          "a": 1,
+          "b": 2,
+          "c": 3
+        },
+        "moves": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "a"
+          ]
+        ]
+      },
+      "expected": {
+        "a": 3,
+        "b": 1,
+        "c": 2
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "files": {
+          "p": 0,
+          "z": 2
+        },
+        "moves": [
+          [
+            "p",
+            "p"
+          ],
+          [
+            "z",
+            "e"
+          ]
+        ]
+      },
+      "expected": {
+        "p": 0,
+        "e": 2
+      },
+      "valid": true
+    },
+    {
+      "x": {
+        "files": {
+          "a": 3
+        },
+        "moves": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      },
+      "expected": {
+        "a": 3
+      },
+      "valid": false
+    },
+    {
+      "x": {
+        "files": {
+          "a": 1,
+          "b": 2
+        },
+        "moves": [
+          [
+            "a",
+            "z"
+          ],
+          [
+            "b",
+            "z"
+          ]
+        ]
+      },
+      "expected": {
+        "a": 1,
+        "b": 2
+      },
+      "valid": false
+    },
+    {
+      "x": {
+        "files": {
+          "q": 1
+        },
+        "moves": [
+          [
+            "q",
+            "u"
+          ],
+          [
+            "q",
+            "v"
+          ]
+        ]
+      },
+      "expected": {
+        "q": 1
+      },
+      "valid": false
+    }
+  ],
+  "persistence_10": [
+    {
+      "x": {
+        "rows": [
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "cursor": null,
+        "limit": 3
+      },
+      "expected": [
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "rows": [
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "cursor": [
+          6,
+          3
+        ],
+        "limit": 2
+      },
+      "expected": [
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "rows": [
+          [
+            0,
+            5
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "cursor": [
+          0,
+          5
+        ],
+        "limit": 1
+      },
+      "expected": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "valid": true
+    },
+    {
+      "x": {
+        "rows": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "cursor": [
+          3,
+          2
+        ],
+        "limit": 2
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "rows": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            9
+          ]
+        ],
+        "cursor": [
+          6,
+          8
+        ],
+        "limit": 0
+      },
+      "expected": [],
+      "valid": false
+    },
+    {
+      "x": {
+        "rows": [
+          [
+            9,
+            1
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "cursor": [
+          8,
+          10
+        ],
+        "limit": 2
+      },
+      "expected": [],
+      "valid": false
+    }
+  ]
+}
