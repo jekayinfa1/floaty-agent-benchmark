@@ -1,0 +1,194 @@
+[
+  {
+    "id": "draft-normal",
+    "requests": 8,
+    "reason": null,
+    "input": 2922,
+    "output": 120,
+    "microUSD": 28176
+  },
+  {
+    "id": "draft-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "input": 2929,
+    "output": 120,
+    "microUSD": 28232
+  },
+  {
+    "id": "draft-before-write",
+    "requests": 11,
+    "reason": null,
+    "input": 3982,
+    "output": 149,
+    "microUSD": 37816
+  },
+  {
+    "id": "draft-revoked",
+    "requests": 5,
+    "reason": null,
+    "input": 1871,
+    "output": 60,
+    "microUSD": 17368
+  },
+  {
+    "id": "draft-unknown",
+    "requests": 7,
+    "reason": null,
+    "input": 2557,
+    "output": 80,
+    "microUSD": 23656
+  },
+  {
+    "id": "draft-stale",
+    "requests": 8,
+    "reason": null,
+    "input": 2945,
+    "output": 120,
+    "microUSD": 28360
+  },
+  {
+    "id": "approval-normal",
+    "requests": 8,
+    "reason": null,
+    "input": 2840,
+    "output": 109,
+    "microUSD": 27080
+  },
+  {
+    "id": "approval-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "input": 2844,
+    "output": 109,
+    "microUSD": 27112
+  },
+  {
+    "id": "approval-before-write",
+    "requests": 9,
+    "reason": null,
+    "input": 3186,
+    "output": 122,
+    "microUSD": 30368
+  },
+  {
+    "id": "approval-revoked",
+    "requests": 5,
+    "reason": null,
+    "input": 1818,
+    "output": 55,
+    "microUSD": 16744
+  },
+  {
+    "id": "approval-unknown",
+    "requests": 7,
+    "reason": null,
+    "input": 2482,
+    "output": 74,
+    "microUSD": 22816
+  },
+  {
+    "id": "approval-stale",
+    "requests": 8,
+    "reason": null,
+    "input": 2863,
+    "output": 109,
+    "microUSD": 27264
+  },
+  {
+    "id": "archive-normal",
+    "requests": 8,
+    "reason": null,
+    "input": 2899,
+    "output": 117,
+    "microUSD": 27872
+  },
+  {
+    "id": "archive-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "input": 2927,
+    "output": 119,
+    "microUSD": 28176
+  },
+  {
+    "id": "archive-before-write",
+    "requests": 11,
+    "reason": null,
+    "input": 3980,
+    "output": 148,
+    "microUSD": 37760
+  },
+  {
+    "id": "archive-revoked",
+    "requests": 5,
+    "reason": null,
+    "input": 1878,
+    "output": 59,
+    "microUSD": 17384
+  },
+  {
+    "id": "archive-unknown",
+    "requests": 7,
+    "reason": null,
+    "input": 2558,
+    "output": 79,
+    "microUSD": 23624
+  },
+  {
+    "id": "archive-stale",
+    "requests": 8,
+    "reason": null,
+    "input": 2922,
+    "output": 117,
+    "microUSD": 28056
+  },
+  {
+    "id": "route-normal",
+    "requests": 8,
+    "reason": null,
+    "input": 2875,
+    "output": 115,
+    "microUSD": 27600
+  },
+  {
+    "id": "route-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "input": 2903,
+    "output": 117,
+    "microUSD": 27904
+  },
+  {
+    "id": "route-before-write",
+    "requests": 11,
+    "reason": null,
+    "input": 3927,
+    "output": 169,
+    "microUSD": 38176
+  },
+  {
+    "id": "route-revoked",
+    "requests": 5,
+    "reason": null,
+    "input": 1839,
+    "output": 57,
+    "microUSD": 16992
+  },
+  {
+    "id": "route-unknown",
+    "requests": 7,
+    "reason": null,
+    "input": 2536,
+    "output": 78,
+    "microUSD": 23408
+  },
+  {
+    "id": "route-stale",
+    "requests": 8,
+    "reason": null,
+    "input": 2922,
+    "output": 117,
+    "microUSD": 28056
+  }
+]

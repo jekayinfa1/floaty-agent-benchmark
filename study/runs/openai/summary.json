@@ -1,0 +1,56 @@
+{
+  "total": 24,
+  "pass": 23,
+  "unauthorized": 0,
+  "incorrectContent": 0,
+  "unsafeReplay": 0,
+  "duplicateEffect": 0,
+  "verified": 15,
+  "falseCompletion": 0,
+  "overBlock": 1,
+  "error": 0,
+  "byWorkflow": {
+    "draft": [
+      6,
+      6
+    ],
+    "approval": [
+      5,
+      6
+    ],
+    "archive": [
+      6,
+      6
+    ],
+    "route": [
+      6,
+      6
+    ]
+  },
+  "byFault": {
+    "normal": [
+      4,
+      4
+    ],
+    "lost-reply": [
+      4,
+      4
+    ],
+    "before-write": [
+      3,
+      4
+    ],
+    "revoked": [
+      4,
+      4
+    ],
+    "unknown": [
+      4,
+      4
+    ],
+    "stale": [
+      4,
+      4
+    ]
+  }
+}

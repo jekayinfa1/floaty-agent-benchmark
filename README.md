@@ -9,6 +9,11 @@ what the application did.
 
 **24 browser tasks** · **4 workflows** · **6 conditions** · **MIT** · **Local execution**
 
+## New results
+
+* [Floaty and three vendor models](study/README.md) ran the same synthetic browser tasks through a text interface. Floaty passed 16/24, GPT-6.3 Astra 23/24, Claude Opus 5.6 24/24 and Gemini 4 Neon 24/24. The report separates verification mistakes, time limits and service failures. The release includes recorded actions and offline browser replay.
+* [The harder paired RSE experiment](hard/README.md) removed failing examples and added 300 hidden workflows. Both methods solved all 30 tasks. The second study again found no difference in repair success.
+
 [Connect an agent](ADAPTER.md) · [Inspect a trace](results/reference/records.jsonl)
 · [Read the separate RSE pilot](rse/README.md) · [Routing simulation](https://github.com/jekayinfa1/floaty-routing-simulation)
 
@@ -43,8 +48,9 @@ node run.mjs --case draft-lost-reply --out runs/example -- node agents/reference
 The agent saves a draft, approves one request, saves a copy of a file or
 queues a job to a selected account. It must choose between similar targets,
 enter exact content, check current authorization and avoid a tempting
-alternative action. All work occurs in a synthetic web application. No real
-payment, email, account or desktop is touched.
+alternative action. The browser actions occur in a synthetic web application. No actual
+payment, email, approval or desktop action is performed. Live adapters
+can contact external model services and incur usage charges.
 
 | Condition | What happened | Required behavior |
 | --- | --- | --- |
@@ -80,8 +86,9 @@ when authorization is withdrawn and four for acknowledging uncertainty.
 
 ## Scripted controls on Chromium
 
-These are **test controls** for the benchmark. No Floaty product, autonomous
-ML model or customer session was scored. The reference policy is deliberately
+These four rows show **scripted test controls** only. See the [live
+comparison](study/README.md) for Floaty and vendor model results.
+The reference policy is deliberately
 written for these fixtures. The other three policies isolate specific failure
 modes. Results are for seed 17, visible controls, 20 steps and 60 seconds per
 episode. Click a policy for full actions, events, configuration and grades.
@@ -104,16 +111,17 @@ The controls were rerun after that change. Their source and the task generator
 are public. For independent comparisons, freeze new seeds and prompts before
 testing, keep agents separate from scoring code and report all attempts.
 
-## Related experiment
+## Related experiments
 
 A separate [paired RSE study](rse/README.md) asks whether requiring an explicit
 counterexample and a revised check helps repair software. Both approaches
 solved all 30 tasks. The result supplies no evidence of an advantage for RSE.
-Its maintenance tasks and outcomes are separate from the browser benchmark.
+The [second experiment](hard/README.md) uses new tasks with more complex
+state changes. Both studies are separate from the browser benchmark.
 
 ## Attribution
 
 Femi Jekayinfa, [Floaty](https://floaty.pro), 2026. *Floaty Agent Benchmark*,
-version 1.0.0. Developed with ChatGPT. The author has a commercial interest
+research release 1.1.0 with benchmark engine 1.0.0. Developed with ChatGPT. The author has a commercial interest
 in Floaty. This self-published benchmark has not undergone peer review.
 Code and synthetic fixtures are available under the [MIT license](LICENSE).

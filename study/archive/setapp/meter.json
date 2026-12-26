@@ -1,0 +1,116 @@
+[
+  {
+    "id": "draft-normal",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "draft-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "draft-before-write",
+    "requests": 9,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "draft-revoked",
+    "requests": 5,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "draft-unknown",
+    "requests": 7,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "draft-stale",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "approval-normal",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "approval-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "approval-before-write",
+    "requests": 11,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "approval-revoked",
+    "requests": 5,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "approval-unknown",
+    "requests": 7,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "approval-stale",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "archive-normal",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "archive-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "archive-before-write",
+    "requests": 11,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "archive-revoked",
+    "requests": 5,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "archive-unknown",
+    "requests": 7,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "archive-stale",
+    "requests": 8,
+    "reason": null,
+    "channel": "setapp"
+  },
+  {
+    "id": "route-normal",
+    "requests": 6,
+    "reason": "included-access-exhausted",
+    "channel": "setapp"
+  }
+]

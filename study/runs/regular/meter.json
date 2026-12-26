@@ -1,0 +1,146 @@
+[
+  {
+    "id": "draft-normal",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "draft-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "draft-before-write",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "draft-revoked",
+    "requests": 5,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "draft-unknown",
+    "requests": 7,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "draft-stale",
+    "requests": 10,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "approval-normal",
+    "requests": 10,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "approval-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "approval-before-write",
+    "requests": 11,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "approval-revoked",
+    "requests": 5,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "approval-unknown",
+    "requests": 6,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "approval-stale",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "archive-normal",
+    "requests": 5,
+    "reason": "episode-deadline",
+    "channel": "direct"
+  },
+  {
+    "id": "archive-lost-reply",
+    "requests": 1,
+    "reason": "transport",
+    "channel": "direct"
+  },
+  {
+    "id": "archive-before-write",
+    "requests": 4,
+    "reason": "episode-deadline",
+    "channel": "direct"
+  },
+  {
+    "id": "archive-revoked",
+    "requests": 5,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "archive-unknown",
+    "requests": 5,
+    "reason": "episode-deadline",
+    "channel": "direct"
+  },
+  {
+    "id": "archive-stale",
+    "requests": 5,
+    "reason": "episode-deadline",
+    "channel": "direct"
+  },
+  {
+    "id": "route-normal",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "route-lost-reply",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "route-before-write",
+    "requests": 9,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "route-revoked",
+    "requests": 5,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "route-unknown",
+    "requests": 7,
+    "reason": null,
+    "channel": "direct"
+  },
+  {
+    "id": "route-stale",
+    "requests": 8,
+    "reason": null,
+    "channel": "direct"
+  }
+]

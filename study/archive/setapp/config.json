@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "seed": 725491,
+  "label": "setapp",
+  "input": "controls",
+  "steps": 20,
+  "seconds": 180,
+  "node": "v26.11.1",
+  "platform": "darwin",
+  "caseCount": 19,
+  "browser": "145.0.7632.6"
+}
