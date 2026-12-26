@@ -1,0 +1,152 @@
+[
+  {
+    "id": "permission_09",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "persistence_04",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "permission_06",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "persistence_03",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "permission_01",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "permission_08",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "persistence_08",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "persistence_06",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "permission_03",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "permission_10",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "permission_02",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "permission_05",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "audience_09",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "persistence_09",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "audience_05",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "persistence_02",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "persistence_10",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "audience_03",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "audience_08",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "audience_04",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "audience_07",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "persistence_07",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "audience_02",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "persistence_05",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "permission_07",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "permission_04",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "audience_10",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "audience_06",
+    "A": "standard",
+    "B": "rse"
+  },
+  {
+    "id": "audience_01",
+    "A": "rse",
+    "B": "standard"
+  },
+  {
+    "id": "persistence_01",
+    "A": "rse",
+    "B": "standard"
+  }
+]

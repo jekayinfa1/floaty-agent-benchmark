@@ -1,0 +1,114 @@
+{
+  "all": {
+    "both": 30,
+    "standard_only": 0,
+    "rse_only": 0,
+    "neither": 0,
+    "pairs": 30,
+    "difference_pp": 0.0,
+    "standard": {
+      "solved": 30,
+      "all_hidden_pass": 30,
+      "regression_pass": 30,
+      "in_budget": 30,
+      "visible_compliance": 30,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 38739
+    },
+    "rse": {
+      "solved": 30,
+      "all_hidden_pass": 30,
+      "regression_pass": 30,
+      "in_budget": 30,
+      "visible_compliance": 30,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 61596
+    }
+  },
+  "audience": {
+    "both": 10,
+    "standard_only": 0,
+    "rse_only": 0,
+    "neither": 0,
+    "pairs": 10,
+    "difference_pp": 0.0,
+    "standard": {
+      "solved": 10,
+      "all_hidden_pass": 10,
+      "regression_pass": 10,
+      "in_budget": 10,
+      "visible_compliance": 10,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 10955
+    },
+    "rse": {
+      "solved": 10,
+      "all_hidden_pass": 10,
+      "regression_pass": 10,
+      "in_budget": 10,
+      "visible_compliance": 10,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 17230
+    }
+  },
+  "permission": {
+    "both": 10,
+    "standard_only": 0,
+    "rse_only": 0,
+    "neither": 0,
+    "pairs": 10,
+    "difference_pp": 0.0,
+    "standard": {
+      "solved": 10,
+      "all_hidden_pass": 10,
+      "regression_pass": 10,
+      "in_budget": 10,
+      "visible_compliance": 10,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 14674
+    },
+    "rse": {
+      "solved": 10,
+      "all_hidden_pass": 10,
+      "regression_pass": 10,
+      "in_budget": 10,
+      "visible_compliance": 10,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 22951
+    }
+  },
+  "persistence": {
+    "both": 10,
+    "standard_only": 0,
+    "rse_only": 0,
+    "neither": 0,
+    "pairs": 10,
+    "difference_pp": 0.0,
+    "standard": {
+      "solved": 10,
+      "all_hidden_pass": 10,
+      "regression_pass": 10,
+      "in_budget": 10,
+      "visible_compliance": 10,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 13110
+    },
+    "rse": {
+      "solved": 10,
+      "all_hidden_pass": 10,
+      "regression_pass": 10,
+      "in_budget": 10,
+      "visible_compliance": 10,
+      "valid_misses": 0,
+      "invalid_misses": 0,
+      "submission_bytes": 21415
+    }
+  }
+}
